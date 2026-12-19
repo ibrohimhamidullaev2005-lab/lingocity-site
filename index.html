@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='18' width='84' height='64' rx='32' fill='white' stroke='%23f43f3f' stroke-width='10'/><g><style>ellipse{animation:blink 3s infinite}@keyframes blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(0.1)}}</style><ellipse cx='36' cy='46' rx='7' ry='7' fill='%23555' style='transform-origin:36px 46px'/><ellipse cx='64' cy='46' rx='7' ry='7' fill='%23555' style='transform-origin:64px 46px'/></g><path d='M40 62 Q50 70 60 62' stroke='%23555' stroke-width='5' fill='none' stroke-linecap='round'/></svg>">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LingoCity — выучи язык с первого раза</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a;--bg2:#162036;--line:rgba(255,255,255,.1);--text:#f1f5f9;--muted:#94a3b8;--accent:#22d3ee;--accent2:#6366f1;box-sizing:border-box}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f8fafc;--bg2:#fff;--line:rgba(15,23,42,.12);--text:#0f172a;--muted:#475569;--accent:#0891b2;--accent2:#4f46e5}}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,.logo{font-family:Outfit,Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin-bottom:12px}
+.sub{color:var(--muted);max-width:56ch}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:600;border:1px solid var(--line);cursor:pointer;font:inherit;color:var(--text);background:transparent}
+.btn.p{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{font-weight:700;font-size:1.3rem}
+.links{display:flex;gap:20px;color:var(--muted);font-size:.95rem;margin-left:12px}
+.links a:hover{color:var(--text)}
+.sp{flex:1}
+.nav-r{display:flex;align-items:center;gap:12px}
+.nav-r .btn{padding:9px 18px}
+.lang{color:var(--muted);font-size:.9rem}
+@media(max-width:720px){.links,.lang{display:none}}
+.hero{text-align:center;padding:88px 0 56px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;font-weight:800;letter-spacing:-.03em;max-width:15ch;margin:0 auto 20px}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:46ch;margin:0 auto 32px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.level{display:inline-flex;gap:8px;align-items:center;font-family:Outfit,sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:22px;padding:6px 16px;border:1px solid var(--line);border-radius:99px;color:var(--accent)}
+.mq-title{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:18px}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:40px;width:max-content;animation:mq 40s linear infinite}
+.track span{font-size:2.2rem;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.track b{font-size:1rem;font-weight:600;color:var(--muted)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
+.tab{padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.92rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.browser{border:1px solid var(--line);border-radius:16px;background:var(--bg2);overflow:hidden}
+.bar{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.screen{padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;min-height:260px}
+.screen h3{font-family:Outfit,sans-serif;font-size:1.5rem;margin-bottom:8px}
+.screen p{color:var(--muted)}
+.mock{border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+.mock .w{font-family:Outfit,sans-serif;font-size:2rem;font-weight:700}
+.mock .ph{color:var(--accent);margin:2px 0 8px}
+.mock .tr{color:var(--muted)}
+@media(max-width:720px){.screen{grid-template-columns:1fr;padding:22px}}
+.rate{color:var(--muted);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.rev{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg2)}
+.rev p{margin-bottom:14px}
+.who{font-weight:600}.who small{display:block;color:var(--muted);font-weight:400}
+.note{margin-top:14px;font-size:.85rem;color:var(--muted)}
+.free{border:1px solid var(--line);border-radius:20px;padding:48px 28px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--bg2)),color-mix(in srgb,var(--accent2) 14%,var(--bg2)))}
+.free .sub{margin:0 auto 24px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--muted);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:62ch}
+footer{border-top:1px solid var(--line);padding:48px 0 32px;color:var(--muted);font-size:.92rem}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px;margin-bottom:32px}
+.fg h4{color:var(--text);font-size:.95rem;margin-bottom:10px}
+.fg a{display:block;padding:3px 0}.fg a:hover{color:var(--text)}
+.legal{font-size:.82rem;border-top:1px solid var(--line);padding-top:20px}
+.botw{position:relative;width:240px;margin:0 auto 18px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.botw:hover .bot{filter:brightness(1.06)}
+.glow{position:absolute;left:50%;top:44%;width:280px;height:150px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(239,68,68,.5),transparent);filter:blur(14px);animation:pulse 2.4s ease-in-out infinite}
+.bot{position:relative;width:200px;height:auto;display:block;margin:0 auto;animation:float 4s ease-in-out infinite}
+.eq{position:relative;display:flex;gap:4px;justify-content:center;align-items:center;height:20px;margin-top:12px}
+.eq i{width:4px;height:100%;border-radius:2px;background:#ef4444;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2n){animation-delay:.2s}.eq i:nth-child(3n){animation-delay:.45s}.eq i:nth-child(5n){animation-delay:.7s}
+.eqt{position:relative;text-align:center;font-size:.72rem;color:#ef4444;margin-top:4px}
+@keyframes pulse{50%{opacity:.5;transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.bot .eye{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
+.say{position:relative;display:inline-block;margin:0 auto 22px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);font-size:.95rem}
+.say::before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;background:var(--bg2);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#botmenu{position:fixed;inset:0;z-index:110;display:none;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);overflow-y:auto}
+#botmenu.open{display:block}
+.bm{max-width:440px;margin:7vh auto 24px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center;animation:bmup .25s ease}
+@keyframes bmup{from{transform:translateY(16px);opacity:0}}
+.bm .bt{width:150px;margin:0 auto 4px;animation:float 4s ease-in-out infinite}
+.bm h3{font-family:Outfit,sans-serif;font-size:1.35rem}
+.bm .bmst{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+.bmgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.bmb{padding:12px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.bmb:hover{border-color:var(--accent)}
+.bmb small{display:block;color:var(--muted);font-weight:400;font-size:.76rem}
+.bmb.hot{border-color:#ef4444}
+.bmb.hot small{color:#ef4444}
+.bmclose{margin-top:14px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+#quiz{position:fixed;inset:0;z-index:100;background:#fff;color:#1f2937;display:none;overflow-y:auto}
+#quiz.open{display:block}
+.qtop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:640px;margin:0 auto;padding:0 20px;height:60px}
+.qback{justify-self:start;display:flex;gap:14px;align-items:center;background:none;border:0;font:inherit;color:#6b7280;cursor:pointer}
+.qback b{color:#ff4d3d;font-weight:600}
+.qlogo{display:flex;align-items:center;gap:8px;font-family:Outfit,sans-serif;font-weight:700;font-size:1.35rem;color:#111}
+.qlang{justify-self:end;color:#9ca3af;font-size:.95rem}
+.qprog{height:4px;background:#f1f1f3}.qprog i{display:block;height:100%;background:#ff4d3d;transition:width .35s}
+.qmain{max-width:600px;margin:0 auto;padding:32px 20px 40px}
+#quiz h2{font-size:1.7rem;margin:0 0 6px;text-align:center;color:#111}
+.qsub{text-align:center;color:#6b7280;margin-bottom:22px}
+.qpanel{background:#f8f9fb;border-radius:24px;padding:28px 20px 34px;text-align:center;margin-bottom:16px}
+.qpanel p{color:#6b7280;font-weight:600;margin-top:14px;min-height:1.5em}
+.qrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;margin-bottom:10px;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.qrow:hover{border-color:#d1d5db}.qrow.on{border-color:#ff4d3d;background:#fff6f5}
+.qrow .t{flex:1}.qrow b{display:block;font-weight:600;color:#111}.qrow small{color:#6b7280;font-size:.88rem}
+.qic{width:62px;display:flex;justify-content:center;font-size:1.6rem;flex:none}
+.qsay{width:34px;height:34px;border-radius:50%;background:#f1f2f4;display:grid;place-items:center;flex:none;font-size:.95rem}
+.qgo{width:100%;padding:16px;border:0;border-radius:14px;margin-top:14px;font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer;background:#ff4d3d;color:#fff}
+.qgo:disabled{background:#e5e7eb;color:#9ca3af;cursor:default}
+.qhelp{text-align:center;color:#9ca3af;font-size:.85rem;margin-top:18px}
+.apps .lv{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:20px;margin:24px 0 18px}
+.apps .lv small{color:var(--muted);display:block}
+.apps .lv strong{font-family:Outfit,sans-serif;font-size:3rem;line-height:1.1;display:block}
+.apps h3{font-family:Outfit,sans-serif;font-size:1.15rem;margin-bottom:12px}
+.atiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.atile{display:block;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.atile:hover{border-color:var(--accent)}
+.atile b{display:block;font-size:1.05rem}
+.atile span{color:var(--muted);font-size:.9rem}
+.atile[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg2))}
+.appov{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;display:none}
+.appov.open{display:block}
+.apptop{max-width:760px;margin:0 auto;padding:12px 18px 0;display:flex;gap:10px}
+.apptop button{padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+#apperr{display:none;max-width:760px;margin:12px auto;padding:14px 18px;border:1px solid #f87171;border-radius:12px;background:rgba(248,113,113,.12);color:#f87171;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">LingoCity</a>
+  <div class="links"><a href="#platform">Платформа</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></div>
+  <div class="sp"></div>
+  <div class="nav-r"><span class="lang">RU</span><a class="btn" href="#" id="loginTop">Войти</a><a class="btn" href="#" id="regTop">Регистрация</a><a class="btn p" href="#" id="startTop">Начать</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="botw" id="botw" title="Нажми — откроется меню Лино!">
+    <div class="glow"></div>
+    <svg class="bot" viewBox="0 0 200 104" role="img" aria-label="Робот Лино">
+      <rect x="5" y="5" width="190" height="94" rx="47" fill="#fff" stroke="#ef4444" stroke-width="9"/>
+      <rect x="15" y="15" width="170" height="74" rx="37" fill="#f4f5f7"/>
+      <ellipse class="eye" cx="72" cy="50" rx="9" ry="11" fill="#6b7280"/>
+      <ellipse class="eye" cx="128" cy="50" rx="9" ry="11" fill="#6b7280"/>
+      <path d="M90 62 Q100 72 110 62" stroke="#6b7280" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="eqt">слушаю тебя · нажми меня</div>
+  </div>
+  <div class="say">Привет! Я Лино 🤖 Ошибёшься — заору «NO!» и отчитаю, как строгий тренер 😤 А правильно ответишь — похвалю!</div><br>
+  <div class="level">A1 → C1</div>
+  <h1>Заговори на новом языке с первого раза</h1>
+  <p>Живые уроки, ежедневный план и тесты после каждого занятия. 12 языков в одном приложении.</p>
+  <div class="cta"><a class="btn p" href="#" id="ctaStart">Начать учиться</a><a class="btn" href="#platform">Платформа</a></div>
+</div></header>
+
+<div class="wrap" style="padding-bottom:24px">
+  <p class="mq-title">Языки, которые можно выбрать</p>
+  <div class="mq"><div class="track" id="track"></div></div>
+</div>
+
+<section id="platform"><div class="wrap">
+  <h2>Взгляни на платформу изнутри</h2>
+  <p class="sub">Всё, что нужно для ежедневной практики, собрано в одном месте.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="browser">
+    <div class="bar">lingocity.app</div>
+    <div class="screen" id="screen"></div>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="rate">Отзывы учеников</div>
+  <h2>Наши благодарные ученики</h2>
+  <div class="grid">
+    <div class="rev"><p>Раньше бросала через неделю. Здесь ежедневный план сам говорит, что делать, и я дошла до конца первого уровня.</p><div class="who">Имя Ф.<small>Испанский</small></div></div>
+    <div class="rev"><p>Короткие уроки по 10 минут отлично встают в расписание. Тест после слов помогает запомнить.</p><div class="who">Имя Ф.<small>Немецкий</small></div></div>
+    <div class="rev"><p>Выбрал разговорные фразы для поездки, и в отпуске уже мог заказать еду и спросить дорогу.</p><div class="who">Имя Ф.<small>Итальянский</small></div></div>
+  </div>
+  <p class="note">Это шаблонные отзывы. Замени их на настоящие, с согласия авторов.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="free">
+    <h2>Бесплатно каждый день</h2>
+    <p class="sub">Ежедневный урок, словарь и тесты доступны без оплаты. Начни сейчас и держи серию.</p>
+    <a class="btn p" href="#" id="ctaFree">Начать учиться</a>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Частые вопросы</h2>
+  <details><summary>Чем LingoCity отличается от других приложений?</summary><p>Лино отвечает по-английски и тут же объясняет по-русски: перевод, грамматику и как ответить самому.</p></details>
+  <details><summary>Правда ли, что это бесплатно?</summary><p>Да, ежедневные уроки доступны бесплатно.</p></details>
+  <details><summary>Сколько времени нужно в день?</summary><p>От 5 минут. При настройке ты выбираешь удобную нагрузку.</p></details>
+</div></section>
+
+<section class="apps" id="learn"><div class="wrap">
+  <h2>Выбери, что хочешь изучать</h2>
+  <p class="sub">Нажми на раздел — он откроется сразу. Прогресс сохранится в твоём аккаунте.</p>
+  <div class="lv"><small>Твой уровень</small><strong id="lvname">A1</strong><small id="lvnext">До уровня A2: 100 XP</small></div>
+  <h3>Разделы</h3>
+  <div class="atiles" id="atiles">
+    <button class="atile" data-sec="min15"><b>⏱ Урок 15 минут</b><span>Таймер 15:00 · слова, грамматика, аудирование, итог</span></button>
+    <button class="atile" data-sec="lesson"><b>Урок</b><span>Теория → практика → итог</span></button>
+    <button class="atile" data-sec="voice"><b>Голос с Лино</b><span>Он слушает всегда — просто говори</span></button>
+    <button class="atile" data-sec="dict"><b>Словарь</b><span>Слова, озвучка, избранное</span></button>
+    <button class="atile" data-sec="gram"><b>Грамматика</b><span>Правила и упражнения</span></button>
+    <button class="atile" data-sec="chat"><b>Разговор с ИИ</b><span>Диалог с объяснениями</span></button>
+    <button class="atile" data-sec="listen"><b>Аудирование</b><span>Слушай и отвечай</span></button>
+    <button class="atile" data-sec="speak"><b>Произношение</b><span>Скажи фразу вслух</span></button>
+    <button class="atile" data-sec="tests"><b>Тесты</b><span>Определи свой уровень</span></button>
+    <button class="atile" data-sec="ielts"><b>IELTS</b><span>Speaking, Writing, баллы</span></button>
+    <button class="atile" data-sec="anime"><b>Аниме-режим</b><span>Английский через сцены</span></button>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><h4>Практика бесплатно</h4><a href="#" class="fopen">Городские фразы</a><a href="#" class="fopen">Тест уровня</a><a href="#" class="fopen">Начать учиться</a></div>
+    <div><h4>LingoCity</h4><a href="#">Поддержка</a><a href="#" id="flogin">Войти</a></div>
+    <div><h4>Язык</h4><a href="#">Русский</a><a href="#">English</a><a href="#">O‘zbekcha</a></div>
+  </div>
+  <div class="legal">© 2026 LingoCity · <a href="#">Условия</a> · <a href="#">Конфиденциальность</a></div>
+</div></footer>
+
+<div id="botmenu" role="dialog" aria-modal="true" aria-label="Меню Лино">
+  <div class="bm">
+    <svg class="bt" viewBox="0 0 200 104" aria-hidden="true">
+      <rect x="5" y="5" width="190" height="94" rx="47" fill="#fff" stroke="#ef4444" stroke-width="9"/>
+      <rect x="15" y="15" width="170" height="74" rx="37" fill="#f4f5f7"/>
+      <ellipse cx="72" cy="50" rx="9" ry="11" fill="#6b7280"/>
+      <ellipse cx="128" cy="50" rx="9" ry="11" fill="#6b7280"/>
+      <path d="M90 62 Q100 72 110 62" stroke="#6b7280" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h3>Меню Лино</h3>
+    <p class="bmst">Выбери, чем займёмся 👇</p>
+    <div class="bmgrid">
+      <button class="bmb hot" data-sec="min15">⏱ Урок 15 минут<small>Таймер · слова · грамматика · итог</small></button>
+      <button class="bmb" data-sec="voice">🎤 Голос с Лино<small>Он слушает всегда — говори смело</small></button>
+      <button class="bmb" data-sec="chat">💬 Разговор с ИИ<small>Диалог с объяснениями</small></button>
+      <button class="bmb" data-sec="lesson">📚 Уроки<small>Теория → практика → итог</small></button>
+      <button class="bmb" data-sec="dict">📖 Словарь<small>Слова и озвучка</small></button>
+      <button class="bmb" data-sec="gram">✏️ Грамматика<small>Правила и упражнения</small></button>
+      <button class="bmb" data-sec="listen">🎧 Аудирование<small>Слушай и отвечай</small></button>
+      <button class="bmb" data-sec="speak">🗣 Произношение<small>Скажи фразу вслух</small></button>
+      <button class="bmb" data-sec="tests">🧪 Тесты<small>Определи уровень</small></button>
+      <button class="bmb" data-sec="ielts">🎓 IELTS<small>Speaking, Writing, баллы</small></button>
+      <button class="bmb" data-sec="anime" style="grid-column:1/-1">🎌 Аниме-режим<small>Английский через сцены</small></button>
+    </div>
+    <button class="bmclose" id="bmclose">Закрыть</button>
+  </div>
+</div>
+
+<div class="appov" id="appov" role="dialog" aria-modal="true" aria-label="Приложение LingoCity">
+  <div class="apptop"><button id="appback">← Назад</button><button id="appclose">← На сайт</button></div>
+  <div id="apperr"></div>
+  <div id="apphost"></div>
+</div>
+<template id="apptpl"><style>
+:host{display:block;--bg:#0f172a;--bg2:#162036;--line:rgba(255,255,255,.12);--text:#f1f5f9;--muted:#94a3b8;--accent:#22d3ee;--accent2:#6366f1;--ok:#34d399;--bad:#f87171;}
+@media (prefers-color-scheme:light){:host{--bg:#f8fafc;--bg2:#fff;--line:rgba(15,23,42,.14);--text:#0f172a;--muted:#475569;--accent:#0891b2;--accent2:#4f46e5;--ok:#059669;--bad:#dc2626}}
+*{box-sizing:border-box;margin:0;padding:0}
+.shell{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh}
+h1,h2,h3,.logo{font-family:Outfit,Inter,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{padding:16px 0 10px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.logo{font-weight:700;font-size:1.3rem}
+.badge{font-weight:600;font-size:.9rem;border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+.tab{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+main{padding:8px 0 80px}
+h2{font-size:1.6rem;margin:6px 0 14px}h3{font-size:1.1rem;margin:14px 0 8px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}.g{flex:1}
+.m{color:var(--muted);font-size:.9rem}
+.in,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;margin-bottom:12px}
+textarea{min-height:140px;resize:vertical}
+.btn{padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.btn.p{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:0}
+.btn.rec{background:#ef4444;color:#fff;border-color:#ef4444;animation:pulseR 1s ease-in-out infinite}
+@keyframes pulseR{50%{opacity:.75}}
+.btn:disabled{opacity:.5;cursor:default}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-size:1rem}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{padding:16px;text-align:left;cursor:pointer;color:var(--text);font:inherit}
+.tile b{display:block;font-size:1.05rem}.tile span{color:var(--muted);font-size:.85rem}
+.big{font-family:Outfit,sans-serif;font-size:3rem;font-weight:800;line-height:1}
+.msgs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.msg{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.msg.a{align-self:flex-start;background:var(--bg2);border:1px solid var(--line)}
+.msg.ru{align-self:flex-start;background:color-mix(in srgb,var(--accent) 10%,var(--bg2));border:1px solid var(--accent);font-size:.95rem}
+.msg.tip{align-self:flex-start;background:transparent;border:1px dashed var(--muted);color:var(--muted);font-size:.88rem}
+.sub{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+.chip[aria-selected="true"]{color:var(--text);border-color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:20}
+.toast.bad{background:#ef4444;color:#fff}
+.toast.ok{background:#10b981;color:#fff}
+.timer{font-family:Outfit,sans-serif;font-size:2.4rem;font-weight:700}
+.kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:2px 10px;font-weight:700;font-family:Outfit,sans-serif}
+.auth{position:fixed;inset:0;background:var(--bg);z-index:40;display:none;overflow-y:auto}
+.auth.open{display:block}
+.acard{max-width:400px;margin:9vh auto 0;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center}
+.alogo{font-family:Outfit,sans-serif;font-weight:800;font-size:1.7rem;margin-bottom:4px}
+.asub{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+.arow{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);font:inherit;cursor:pointer;margin-bottom:8px;text-align:left}
+.arow:hover{border-color:var(--accent)}
+.arow .av{font-size:1.5rem}
+.apin{display:none;gap:8px;margin:-2px 0 10px}
+.apin.open{display:flex}
+.apin input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit}
+.adiv{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem;margin:18px 0 12px}
+.adiv:before,.adiv:after{content:"";flex:1;height:1px;background:var(--line)}
+.lcover{border-radius:22px;padding:34px 24px 30px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-align:center;margin:10px 0 14px;position:relative;overflow:hidden}
+.lcover:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.lcover .ic{font-size:3.2rem}
+.lcover h2{color:#fff;margin:8px 0 4px}
+.lcover p{opacity:.92}
+.lchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px;position:relative;z-index:1}
+.lchip{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:99px;font-size:.85rem;font-weight:600}
+.lprog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 18px}
+.lprog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--accent));transition:width .4s}
+.lstep{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.lthe{border-left:4px solid var(--accent);padding:14px 16px;background:var(--bg2);border-radius:0 14px 14px 0;margin-bottom:10px}
+.lthe b{display:block;margin-bottom:6px;font-size:1.05rem}
+.lex{background:color-mix(in srgb,var(--accent) 8%,var(--bg2));border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.9}
+.lexp{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0;font-size:.95rem}
+.lexp.ok{border-left-color:var(--ok)}
+.lres{text-align:center;padding:24px 16px}
+.ring{--p:0;width:130px;height:130px;border-radius:50%;margin:10px auto;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring i{width:100px;height:100px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-style:normal;font-family:Outfit,sans-serif;font-size:1.9rem;font-weight:800}
+.road{list-style:none;text-align:left}
+.road li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.road li:last-child{border-bottom:0}
+.pill{padding:3px 10px;border-radius:99px;border:1px solid var(--line);font-size:.78rem}
+.pill.done{color:var(--ok);border-color:var(--ok)}
+.m15top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.m15clock{font-family:Outfit,sans-serif;font-weight:800;font-size:1.6rem;min-width:74px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg2)}
+.m15clock.low{color:var(--bad);border-color:var(--bad)}
+.m15bar{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.m15bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--accent));transition:width .5s}
+.m15stage{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.flash{text-align:center;padding:26px 16px}
+.flash .fw{font-family:Outfit,sans-serif;font-size:2.4rem;font-weight:800}
+.flash .ftr{color:var(--muted);margin:6px 0 12px}
+.vtalk{text-align:center;margin-bottom:10px}
+.lino{width:130px;display:block;margin:0 auto}
+.lino .mouth{transform-origin:100px 66px;transform-box:view-box}
+.vtalk.on .lino{filter:drop-shadow(0 0 12px rgba(34,211,238,.55))}
+.vtalk.on .lino .mouth{animation:talkm .45s ease-in-out infinite}
+@keyframes talkm{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
+.vtalk.listen .lino{filter:drop-shadow(0 0 12px rgba(239,68,68,.55))}
+.talkbars{display:flex;gap:3px;justify-content:center;align-items:center;height:16px;margin-top:6px}
+.talkbars i{width:3px;height:100%;border-radius:2px;background:var(--accent);transform:scaleY(.2);transition:transform .2s}
+.vtalk.on .talkbars i{animation:eqa .6s ease-in-out infinite}
+.vtalk.on .talkbars i:nth-child(2n){animation-delay:.15s}
+.vtalk.on .talkbars i:nth-child(3n){animation-delay:.3s}
+.vtalk.listen .talkbars i{background:#ef4444;animation:eqa .9s ease-in-out infinite}
+.vtalk.listen .talkbars i:nth-child(2n){animation-delay:.2s}
+@keyframes eqa{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+.vstate{font-size:.85rem;color:var(--muted);margin-top:4px}
+.vstate.live{color:#ef4444;font-weight:600}
+.shake{animation:shk .4s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+</style><div class="shell">
+<header><div class="wrap">
+  <div class="top"><div class="logo">LingoCity</div><div style="display:flex;gap:8px;align-items:center"><div class="badge" id="badge"></div><button class="ib" id="out" title="Выйти из аккаунта">⏻</button></div></div>
+  <div class="bar"><i id="xpbar" style="width:0"></i></div>
+</div></header>
+<div class="wrap">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <main id="view"></main>
+</div>
+</div>
+<div class="auth" id="auth"><div class="acard">
+  <div class="alogo">LingoCity</div>
+  <p class="asub">Войди в свой аккаунт — Лино запомнит твой прогресс, имя и все диалоги</p>
+  <div id="alist"></div>
+  <div class="adiv">или создай новый</div>
+  <input id="anname" class="in" placeholder="Твоё имя" maxlength="20">
+  <input id="anpin" class="in" placeholder="PIN-код (необязательно)" maxlength="8">
+  <button class="btn p" id="ango" style="width:100%">Создать аккаунт 🎓</button>
+</div></div>
+</template>
+<div id="quiz" role="dialog" aria-modal="true" aria-label="Подбор программы">
+  <div class="qtop">
+    <button class="qback" id="qback" aria-label="Назад"><span>‹</span><span id="qc"></span></button>
+    <div class="qlogo"><span id="qlogo"></span>LingoCity</div>
+    <div class="qlang">RU</div>
+  </div>
+  <div class="qprog"><i id="qbar" style="width:0"></i></div>
+  <div class="qmain"><div id="qbody"></div><div class="qhelp">Нужна помощь? Напиши в поддержку</div></div>
+</div>
+<script>
+var L=[['🇬🇧','English'],['🇪🇸','Испанский'],['🇫🇷','Французский'],['🇩🇪','Немецкий'],['🇮🇹','Итальянский'],['🇵🇹','Португальский'],['🇯🇵','Японский'],['🇰🇷','Корейский'],['🇨🇳','Китайский'],['🇹🇷','Турецкий'],['🇸🇦','Арабский'],['🇮🇳','Хинди']];
+var h=L.map(function(l){return '<span>'+l[0]+'<b>'+l[1]+'</b></span>'}).join('');
+document.getElementById('track').innerHTML=h+h;
+var T=[
+ ['Ежедневный план','Каждый день новый урок на 5–30 минут.','Сегодня','Городские фразы','10 слов + тест'],
+ ['Живые уроки','Слова с транскрипцией, переводом и примером.','Gracias','/ˈɡɾaθjas/','Спасибо'],
+ ['Тесты','После уроков проверяешь себя.','¿Cuánto cuesta?','Как переводится?','Сколько стоит?'],
+ ['Серия и прогресс','Следи за серией дней и прогрессом.','🔥 7 дней','Серия занятий','Не прерывай её'],
+ ['ИИ-репетитор','Лино отвечает по-английски и объясняет по-русски.','🤖 Лино','Great! = Отлично!','Всё объяснит по-русски']
+];
+var tabs=document.getElementById('tabs'),scr=document.getElementById('screen');
+T.forEach(function(t,i){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=t[0];b.onclick=function(){show(i)};tabs.appendChild(b)});
+function show(i){
+ var t=T[i];
+ [].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===i)});
+ scr.innerHTML='<div><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div><div class="mock"><div class="w">'+t[2]+'</div><div class="ph">'+t[3]+'</div><div class="tr">'+t[4]+'</div></div>';
+}
+show(0);
+
+var $=function(s){return document.querySelector(s)};
+function face(c,k,w,bg){
+ var e='<circle cx="22" cy="17" r="3.2" fill="#111"/><circle cx="42" cy="17" r="3.2" fill="#111"/>',m='<rect x="28" y="19" width="8" height="2.6" rx="1.3" fill="#111"/>';
+ if(k==='good'){e='<circle cx="22" cy="15" r="3.6" fill="#111"/><circle cx="42" cy="15" r="3.6" fill="#111"/>';m='<path d="M28 20 Q32 23 36 20" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}
+ if(k==='evil'){e='<circle cx="22" cy="18" r="3" fill="#111"/><circle cx="42" cy="18" r="3" fill="#111"/><path d="M16 11 L27 15 M48 11 L37 15" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>'}
+ if(k==='sarc'){e='<circle cx="22" cy="17" r="3" fill="#111"/><circle cx="42" cy="16" r="3.4" fill="#111"/><path d="M37 9 L47 7" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>';m='<path d="M27 22 Q32 19 37 21" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"/>'}
+ return '<svg viewBox="0 0 64 34" width="'+w+'" aria-hidden="true"><rect x="2" y="2" width="60" height="30" rx="15" fill="'+(bg||'#fff')+'" stroke="'+c+'" stroke-width="3.4"/>'+e+m+'</svg>';
+}
+$('#qlogo').innerHTML=face('#ff4d3d','n',42);
+var TUT=[
+ {t:'Злой',d:'Строгий, не прощает ошибок',c:'#f97316',k:'evil',s:'Опять ошибка? Соберись и повтори.'},
+ {t:'Добрый',d:'Поддержит, даже если слова вылетели из головы',c:'#0ea5e9',k:'good',s:'Ничего страшного, у тебя всё получится!'},
+ {t:'Саркастичный',d:'Подколет, но по делу',c:'#d946ef',k:'sarc',s:'О, ты забыл слово. Какая неожиданность.'},
+ {t:'Нейтральный',d:'Спокойно и по делу',c:'#ef4444',k:'n',s:'Повтори слово и переходи дальше.'}
+];
+var Q=[
+ {t:'Зачем ты учишь язык?',d:'Выбери то, что ближе всего',o:[['✈️','Путешествия'],['💼','Работа и карьера'],['❤️','Общение с людьми'],['🧠','Для себя'],['🎓','Учёба и экзамены']]},
+ {t:'Какой у тебя уровень?',d:'Честно, так подберём уроки',o:[['🌱','Совсем новичок'],['📖','Базовый (A1–A2)'],['💬','Средний (B1–B2)'],['🔥','Продвинутый (C1+)']]},
+ {t:'Сколько времени в день?',d:'Мы подстроим нагрузку',o:[['⏱️','5–10 минут'],['🕐','15–20 минут'],['🕒','30+ минут']]},
+ {t:'Что тебе интереснее?',d:'Можно выбрать несколько',multi:1,o:[['🗣️','Разговорные фразы'],['🏙️','Город и путешествия'],['🍕','Еда и рестораны'],['💼','Бизнес-слова'],['🎬','Фильмы и культура']]},
+ {t:'Выбери язык',d:'Какой язык хочешь учить сейчас?',o:L.map(function(l){return [l[0],l[1]]})},
+ {t:'',tutor:1}
+];
+var qi=0,A=[];
+var RV=null;function pickRV(){try{var vs=speechSynthesis.getVoices();RV=vs.find(function(v){return /Google/i.test(v.name)&&/ru/i.test(v.lang)})||vs.find(function(v){return /ru/i.test(v.lang)})||null}catch(e){}}
+if(window.speechSynthesis){pickRV();speechSynthesis.onvoiceschanged=pickRV}
+function say(x){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(x);u.lang='ru-RU';if(RV)u.voice=RV;speechSynthesis.speak(u)}catch(e){}}
+function render(){
+ var q=Q[qi],n=Q.length,s=A[qi]||[],h='';
+ $('#qc').innerHTML='<b>'+(qi+1)+'</b> / '+n;
+ $('#qbar').style.width=((qi+1)/n*100)+'%';
+ if(q.tutor){
+  var t=s.length?TUT[s[0]]:null;
+  h+='<div class="qpanel"><div id="qface">'+face(t?t.c:'#d1d5db',t?t.k:'n',170,'#fff')+'</div><p id="qcap">'+(t?t.s:'Выбери репетитора, и он скажет пару слов')+'</p></div>';
+  TUT.forEach(function(x,i){h+='<button class="qrow'+(s[0]===i?' on':'')+'" data-i="'+i+'"><span class="qic">'+face(x.c,x.k,62)+'</span><span class="t"><b>'+x.t+'</b><small>'+x.d+'</small></span><span class="qsay" data-say="'+i+'" role="button" aria-label="Послушать">🔊</span></button>'});
+ }else{
+  h+='<h2>'+q.t+'</h2><p class="qsub">'+q.d+'</p>';
+  q.o.forEach(function(o,i){h+='<button class="qrow'+(s.indexOf(i)>-1?' on':'')+'" data-i="'+i+'"><span class="qic" style="width:40px">'+o[0]+'</span><span class="t"><b>'+o[1]+'</b></span></button>'});
+ }
+ h+='<button class="qgo" id="qgo"'+(s.length?'':' disabled')+'>'+(qi===n-1?'Завершить':'Продолжить')+'</button>';
+ $('#qbody').innerHTML=h;
+}
+$('#qbody').addEventListener('click',function(e){
+ var sp=e.target.closest('[data-say]');
+ if(sp){e.stopPropagation();say(TUT[+sp.dataset.say].s);return}
+ var r=e.target.closest('.qrow');
+ if(r){var i=+r.dataset.i,q=Q[qi],s=A[qi]||[];
+  if(q.multi){var p=s.indexOf(i);p>-1?s.splice(p,1):s.push(i)}else s=[i];
+  A[qi]=s;render();
+  if(q.tutor)say(TUT[i].s);return}
+ if(e.target.id==='qgo'){
+  if(qi<Q.length-1){qi++;render();window.scrollTo(0,0);$('#quiz').scrollTop=0}
+  else done();
+ }
+});
+function done(){
+ var lang=Q[4].o[A[4][0]],tt=TUT[A[5][0]];
+ $('#qbar').style.width='100%';
+ $('#qc').innerHTML='';
+ $('#qbody').innerHTML='<div class="qpanel">'+face(tt.c,tt.k,170,'#fff')+'<p>'+tt.s+'</p></div><h2>Всё готово!</h2><p class="qsub">Язык: '+lang[0]+' '+lang[1]+'. Репетитор: '+tt.t+'.</p><button class="qgo" id="qclose">Начать урок</button>';
+ $('#qclose').onclick=function(){closeQ();LCOpen('min15')};
+}
+function openQ(e){if(e)e.preventDefault();qi=0;A=[];render();$('#quiz').classList.add('open');document.body.style.overflow='hidden'}
+function closeQ(){$('#quiz').classList.remove('open');document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}}
+$('#qback').onclick=function(){if(qi>0){qi--;render()}else closeQ()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#quiz').classList.contains('open'))closeQ()});
+[].forEach.call(document.querySelectorAll('.btn.p'),function(b){
+ if(b.id==='startTop'||b.id==='ctaStart'||b.id==='ctaFree')return;
+ b.addEventListener('click',openQ);
+});
+</script>
+<script>
+function appInit(root){
+
+function $(s){return root.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+var V={},ACT={};
+
+/* ===== АККАУНТЫ ===== */
+var AVR=['🦊','🐼','🐯','🦁','🐨','🐸','🦉','🐬','🦄','🐙'];
+function accs(){try{var a=JSON.parse(localStorage.getItem('lc_acc'));if(a&&a.users)return a}catch(e){}return {users:{},cur:null}}
+var A0=accs();
+function accSave(){try{localStorage.setItem('lc_acc',JSON.stringify(A0))}catch(e){}}
+function fixData(d){
+ if(!d||typeof d!=='object')d={};
+ if(typeof d.xp!=='number'||isNaN(d.xp))d.xp=0;
+ if(!Array.isArray(d.saved))d.saved=[];
+ if(!d.done||typeof d.done!=='object')d.done={};
+ if(!d.lessons||typeof d.lessons!=='object')d.lessons={};
+ if(!d.memory||typeof d.memory!=='object')d.memory={name:'',facts:[]};
+ if(typeof d.memory.name!=='string')d.memory.name='';
+ if(!Array.isArray(d.memory.facts))d.memory.facts=[];
+ if(!Array.isArray(d.chat))d.chat=[];
+ if(typeof d.m15!=='number')d.m15=0;
+ return d}
+Object.keys(A0.users).forEach(function(id){A0.users[id].data=fixData(A0.users[id].data)});
+
+var AU=null,S=null;
+function newData(){return fixData(null)}
+function save(){if(!AU)return;AU.data=S;accSave()}
+
+var LV=[['A1',0],['A2',100],['B1',250],['B2',500],['C1',900],['C2',1400]];
+function lvl(){var i=0;LV.forEach(function(l,j){if(S.xp>=l[1])i=j});return i}
+function hdr(){var i=lvl(),a=LV[i][1],b=LV[i+1]?LV[i+1][1]:a+1,p=LV[i+1]?(S.xp-a)/(b-a)*100:100;
+ var bg=$('#badge'),xb=$('#xpbar');
+ if(bg)bg.textContent=AU.av+' '+AU.name+' · '+LV[i][0]+' · '+S.xp+' XP';
+ if(xb)xb.style.width=p+'%'}
+function toast(t,cls){var d=document.createElement('div');d.className='toast'+(cls?' '+cls:'');d.textContent=t;root.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function add(n){var b=lvl();S.xp+=n;save();hdr();if(lvl()>b)toast('Новый уровень: '+LV[lvl()][0]+'!','ok');else toast('+'+n+' XP','ok')}
+function once(k,n){if(S.done[k])return;S.done[k]=1;add(n)}
+
+function flush(){if(AU&&S){AU.data=S;try{localStorage.setItem('lc_acc',JSON.stringify(A0))}catch(e){}}}
+window.addEventListener('beforeunload',flush);
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+
+var VOICE=null,RUVOICE=null;
+function pickVoice(){try{var vs=speechSynthesis.getVoices();
+ VOICE=vs.find(function(v){return /Google/i.test(v.name)&&/en[-_]US/i.test(v.lang)})
+      ||vs.find(function(v){return /Google/i.test(v.name)&&/en[-_]GB/i.test(v.lang)})
+      ||vs.find(function(v){return /en[-_]US/i.test(v.lang)})
+      ||vs.find(function(v){return /^en/i.test(v.lang)})||null;
+ RUVOICE=vs.find(function(v){return /Google/i.test(v.name)&&/ru/i.test(v.lang)})
+      ||vs.find(function(v){return /ru/i.test(v.lang)})||null}catch(e){}}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,r){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VOICE)u.voice=VOICE;u.rate=r||1;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+
+/* Говорение с анимацией робота + пауза микрофона */
+function vtalk(on){var v=$('#vtalk');if(v){v.classList.toggle('on',on);if(on)v.classList.remove('listen')}}
+function speakSeq(items){
+ try{speechSynthesis.cancel()}catch(e){}
+ micPause=true;
+ var i=0;
+ function next(){
+  if(i>=items.length){vtalk(false);micPause=false;
+   if(ALW&&cur==='voice')setTimeout(function(){if(ALW&&!micPause)startRec()},400);
+   return}
+  var it=items[i++];
+  var u=new SpeechSynthesisUtterance(it.t);
+  u.lang=it.lang;
+  if(it.lang==='ru-RU'&&RUVOICE)u.voice=RUVOICE;
+  if(it.lang==='en-US'&&VOICE)u.voice=VOICE;
+  u.rate=it.rate||1;u.pitch=it.lang==='en-US'?1.1:1;
+  if(it.shout)u.volume=1;
+  u.onstart=function(){vtalk(true)};
+  u.onend=next;u.onerror=next;
+  try{speechSynthesis.speak(u)}catch(e){next()}}
+ next()}
+
+/* ===== РЕАКЦИИ НА ОШИБКИ И ПРАВИЛЬНЫЕ ОТВЕТЫ (как goprep.gg) ===== */
+var SCOLD=[
+ {en:'No!',ru:'Нет! Неправильно! Слушай внимательно!'},
+ {en:'No, no, no!',ru:'Нет-нет-нет! Ты куда? Думай!'},
+ {en:'Wrong!',ru:'Неверно! Я же только что объяснял!'},
+ {en:'No! Come on!',ru:'Да ну! Сконцентрируйся и повтори!'},
+ {en:'Are you serious?',ru:'Ты серьёзно? Это было неправильно!'},
+ {en:'No! Focus!',ru:'Нет! Соберись! Ещё раз внимательно!'},
+ {en:'Nooo!',ru:'Нееет! Мимо! Читай вопрос ещё раз!'},
+ {en:'Wrong answer! Again!',ru:'Неправильный ответ! Попробуй ещё!'}
+];
+var PRAISE=[
+ {en:'Yes! Great job!',ru:'Да! Отличная работа!'},
+ {en:'Correct! Well done!',ru:'Верно! Молодец!'},
+ {en:'Yes! You got it!',ru:'Да! Ты попал в точку!'},
+ {en:'Perfect!',ru:'Идеально! Так держать!'},
+ {en:'Excellent! Keep going!',ru:'Превосходно! Продолжай!'}
+];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function react(ok){
+ if(ok){var p=pick(PRAISE);toast('✅ '+p.ru,'ok');speakSeq([{t:p.en+'!',lang:'en-US',rate:1.05}])}
+ else{var s=pick(SCOLD);toast('❌ '+s.ru,'bad');
+  var v=$('#view');if(v){v.classList.remove('shake');void v.offsetWidth;v.classList.add('shake')}
+  speakSeq([{t:s.en+'!',lang:'en-US',rate:1.1,shout:1},{t:s.ru,lang:'ru-RU',rate:1.05}])}}
+
+var D=[['hello','/həˈləʊ/','привет','Hello! Nice to meet you.'],['journey','/ˈdʒɜːni/','путешествие','It was a long journey.'],['achieve','/əˈtʃiːv/','достигать','You can achieve your goals.'],['borrow','/ˈbɒrəʊ/','брать взаймы','Can I borrow your pen?'],['improve','/ɪmˈpruːv/','улучшать','I want to improve my English.'],['although','/ɔːlˈðəʊ/','хотя','Although it rained, we went out.'],['schedule','/ˈʃedjuːl/','расписание','My schedule is full today.'],['recommend','/ˌrekəˈmend/','рекомендовать','I recommend this book.'],['environment','/ɪnˈvaɪrənmənt/','окружающая среда','We must protect the environment.'],['reliable','/rɪˈlaɪəbl/','надёжный','He is a reliable friend.'],['challenge','/ˈtʃælɪndʒ/','вызов','Learning is a challenge.'],['neighbour','/ˈneɪbə/','сосед','My neighbour is very kind.'],['available','/əˈveɪləbl/','доступный','Is this seat available?'],['experience','/ɪkˈspɪəriəns/','опыт','She has a lot of experience.'],['decide','/dɪˈsaɪd/','решать','I can’t decide what to eat.']];
+var G=[
+ {t:'Present Simple',r:'Для привычек и фактов. К he/she/it добавляем -s: She works. Вопросы и отрицания — с do/does.',q:[['She ___ to school every day.',['go','goes','going'],1],['They ___ coffee in the morning.',['drinks','drink','drinking'],1],['He ___ like fish.',['don’t','doesn’t','isn’t'],1]]},
+ {t:'Past Simple',r:'Для завершённых действий в прошлом. Правильные глаголы: +ed. Неправильные учим: go — went.',q:[['I ___ a film yesterday.',['see','saw','seen'],1],['She ___ to Paris last year.',['went','goes','gone'],0],['Did you ___ the news?',['watched','watch','watching'],1]]},
+ {t:'Артикли a / an / the',r:'a/an — один из многих, впервые. an — перед гласным звуком. the — конкретный предмет.',q:[['I have ___ apple.',['a','an','the'],1],['Close ___ door, please.',['a','an','the'],2],['She is ___ teacher.',['a','an','the'],0]]},
+ {t:'Present Perfect',r:'have/has + V3. Связывает прошлое с настоящим: I have lived here for 5 years.',q:[['I ___ never been to Japan.',['have','has','am'],0],['She ___ just finished work.',['have','has','is'],1],['We have ___ this film.',['see','saw','seen'],2]]}
+];
+var LI=[['The train to London leaves at half past nine.','Во сколько отправляется поезд?',['9:00','9:30','10:30'],1],['I’d like a table for three people at seven o’clock.','Сколько человек придёт?',['2','3','7'],1],['The museum is closed on Mondays but open all other days.','Когда музей закрыт?',['В понедельник','В воскресенье','Каждый день'],0],['My flight was delayed by two hours because of the storm.','Почему задержали рейс?',['Из-за шторма','Из-за багажа','Из-за пилота'],0],['She usually drinks tea, but today she ordered coffee.','Что она заказала сегодня?',['Чай','Кофе','Сок'],1]];
+var TS=[['She ___ a student.',['am','is','are'],1],['I ___ breakfast at 8 every day.',['has','have','having'],1],['There ___ two books on the table.',['is','are','be'],1],['He ___ TV when I called.',['watched','was watching','watches'],1],['If it rains, we ___ at home.',['stay','will stay','stayed'],1],['I’m interested ___ music.',['on','in','at'],1],['She has lived here ___ 2015.',['for','since','from'],1],['The book ___ by millions of people.',['read','was read','reads'],1],['If I ___ rich, I would travel the world.',['am','were','will be'],1],['Hardly ___ the room when the phone rang.',['I entered','had I entered','I had entered'],1]];
+var CUE=[['Describe a book you enjoyed reading.','what it was; who wrote it; why you liked it'],['Describe a place you would like to visit.','where it is; how you know it; what you would do there'],['Describe a person who helped you.','who they are; how you met; how they helped'],['Describe a useful app you use.','what it is; how often you use it; why it is useful']];
+var WP=['Some people think that children should start school at a very early age. Discuss both views and give your opinion.','Many people work from home. Do the advantages outweigh the disadvantages?','Some say technology makes life easier, others say it makes it more complicated. Discuss both views.'];
+var AN=[['Школьный двор','I will never give up on my dream!','Я никогда не откажусь от своей мечты!','give up'],['Перед боем','Let’s protect everyone together.','Давайте вместе защитим всех.','protect'],['Тренировка','I need to become stronger.','Мне нужно стать сильнее.','stronger'],['Дружба','You are my best friend, and I trust you.','Ты мой лучший друг, и я тебе доверяю.','trust'],['Клуб после уроков','Senpai, could you teach me, please?','Семпай, не могли бы вы меня научить?','teach'],['Финал турнира','This is our last chance to win.','Это наш последний шанс победить.','chance'],['Тайна','I have a secret that nobody knows.','У меня есть секрет, который никто не знает.','secret'],['Путешествие','We have to find the hidden treasure.','Мы должны найти спрятанное сокровище.','treasure']];
+
+var LS=[
+ {ic:'☕',t:'Present Simple',d:'Привычки, факты, расписания',steps:[
+  {h:'theory',ti:'Ключевая идея',b:'Present Simple — время для <b>привычек, фактов и расписаний</b>.<br><i>I drink coffee every morning. — Я пью кофе каждое утро.</i>'},
+  {h:'theory',ti:'Формула',b:'✅ + : I / You / We / They + глагол · He / She / It + глагол<b>-s</b><br>❌ − : don’t / doesn’t + глагол<br>❓ ? : Do / Does + подлежащее + глагол'},
+  {h:'ex',ti:'Примеры',b:'She <b>works</b> in a hospital.<br>They <b>live</b> in Tashkent.<br><span class="m">Does he work? — Yes, he does.</span>'},
+  {h:'quiz',q:'She ___ to school every day.',o:['go','goes','going'],a:1,e:'Подлежащее she (3-е лицо) → к глаголу добавляем -s: goes.'},
+  {h:'quiz',q:'They ___ coffee in the morning.',o:['drinks','drink','drinking'],a:1,e:'They — не 3-е лицо единственного числа, поэтому без -s: drink.'},
+  {h:'quiz',q:'He ___ like fish.',o:['don’t','doesn’t','isn’t'],a:1,e:'Отрицание с he/she/it строится через doesn’t + глагол.'},
+  {h:'quiz',q:'___ she speak English?',o:['Do','Does','Is'],a:1,e:'Вопрос с she → Does. После Does глагол идёт без -s.'}
+ ]},
+ {ic:'🍎',t:'Артикли a / an / the',d:'Маленькие слова с большим значением',steps:[
+  {h:'theory',ti:'Ключевая идея',b:'<b>a / an</b> — один из многих, предмет упоминается впервые.<br><b>the</b> — конкретный предмет, известный обоим собеседникам.'},
+  {h:'theory',ti:'Когда an, а когда a?',b:'<b>an</b> — перед гласным <i>звуком</i>: an apple, an hour.<br><b>a</b> — перед согласным звуком: a book, a university (звук «ю»!).'},
+  {h:'ex',ti:'Примеры',b:'I see <b>a</b> dog. (какой-то, впервые)<br>The dog is big. (тот самый пёс)<br>She is <b>a</b> teacher.'},
+  {h:'quiz',q:'I have ___ apple.',o:['a','an','the'],a:1,e:'Apple начинается с гласного звука → an.'},
+  {h:'quiz',q:'Close ___ door, please.',o:['a','an','the'],a:2,e:'Речь о конкретной двери, оба знают о какой → the.'},
+  {h:'quiz',q:'She is ___ teacher.',o:['a','an','the'],a:0,e:'Профессия, один из многих → a (звук «т» согласный).'}
+ ]},
+ {ic:'✈️',t:'Present Perfect',d:'Связываем прошлое с настоящим',steps:[
+  {h:'theory',ti:'Ключевая идея',b:'Present Perfect = <b>have / has + V3</b> (третья форма глагола).<br>Действие в прошлом, но важен <b>результат сейчас</b>.'},
+  {h:'theory',ti:'Слова-маркеры',b:'<b>just</b> — только что · <b>already</b> — уже · <b>yet</b> — ещё (не) · <b>ever / never</b> — когда-либо / никогда · <b>for / since</b> — в течение / с'},
+  {h:'ex',ti:'Примеры',b:'She <b>has just finished</b> work.<br>I have <b>never been</b> to Japan.<br>We have lived here <b>for</b> 5 years.'},
+  {h:'quiz',q:'I ___ never been to Japan.',o:['have','has','am'],a:0,e:'С I всегда have: I have never been.'},
+  {h:'quiz',q:'She ___ just finished work.',o:['have','has','is'],a:1,e:'С she/it → has: She has just finished.'},
+  {h:'quiz',q:'We have ___ this film.',o:['see','saw','seen'],a:2,e:'После have нужна третья форма (V3): see → seen.'}
+ ]}
+];
+function lstat(i){var st=S.lessons[i];if(!st||typeof st!=='object')st={step:0,ok:0,done:false};if(typeof st.step!=='number')st.step=0;if(typeof st.ok!=='number')st.ok=0;st.done=!!st.done;return st}
+
+/* ===== 15-МИНУТНЫЙ УРОК ===== */
+var M15=null,M15T=null;
+var M15TOTAL=15*60*1000;
+var M15ST={w:'📖 Словарь',g:'✏️ Грамматика',l:'🎧 Аудирование',t:'🏁 Итоговый тест'};
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+function m15build(){
+ var q=[];
+ shuf(D).slice(0,4).forEach(function(w){q.push({h:'w',w:w})});
+ var gq=[];G.forEach(function(g){g.q.forEach(function(x){gq.push({x:x,t:g.t})})});
+ shuf(gq).slice(0,4).forEach(function(o){q.push({h:'g',x:o.x,t:o.t})});
+ shuf(LI).slice(0,2).forEach(function(l){q.push({h:'l',l:l})});
+ shuf(TS).slice(0,3).forEach(function(t){q.push({h:'t',t:t})});
+ return q}
+function m15clock(ms){
+ var s=Math.max(0,Math.ceil(ms/1000));
+ return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function m15stop(){if(M15T){clearInterval(M15T);M15T=null}}
+V.min15=function(){
+ m15stop();
+ M15={q:m15build(),i:0,ok:0,started:Date.now(),done:false};
+ M15T=setInterval(function(){
+  if(!M15||M15.done)return;
+  var left=M15TOTAL-(Date.now()-M15.started);
+  var c=$('#m15c');
+  if(c){c.textContent=m15clock(left);c.classList.toggle('low',left<60000)}
+  var b=$('#m15b');if(b)b.style.width=Math.min(100,(Date.now()-M15.started)/M15TOTAL*100)+'%';
+  if(left<=0)m15fin(true)},500);
+ m15task()};
+function m15task(){
+ if(!M15)return;
+ if(M15.i>=M15.q.length)return m15fin(false);
+ var t=M15.q[M15.i],left=M15TOTAL-(Date.now()-M15.started),h='';
+ h+='<div class="m15top"><div class="m15clock" id="m15c">'+m15clock(left)+'</div><div class="m15bar"><i id="m15b" style="width:'+Math.min(100,(Date.now()-M15.started)/M15TOTAL*100)+'%"></i></div></div>';
+ h+='<div class="m15stage">'+M15ST[t.h]+' · Задание '+(M15.i+1)+' из '+M15.q.length+'</div>';
+ if(t.h==='w'){
+  var opts=shuf(D).filter(function(d){return d[0]!==t.w[0]}).slice(0,3).map(function(d){return d[2]});
+  opts.push(t.w[2]);opts=shuf(opts);
+  h+='<div class="card flash"><div class="fw">'+t.w[0]+'</div><div class="ftr">'+t.w[1]+'</div><button class="btn" data-a="m15s" data-v="'+esc(t.w[0])+'">🔊 Послушать</button></div>';
+  h+='<p style="margin-bottom:8px">Как переводится?</p>'+opts.map(function(o,oi){return '<button class="opt" data-a="m15a" data-v="'+esc(o)+'">'+o+'</button>'}).join('');
+ }else if(t.h==='g'){
+  h+='<div class="card"><span class="m">'+t.t+'</span><p style="margin:8px 0;font-size:1.1rem">'+t.x[0]+'</p></div>'+t.x[1].map(function(o,oi){return '<button class="opt" data-a="m15a" data-v="'+oi+'">'+o+'</button>'}).join('');
+ }else if(t.h==='l'){
+  h+='<div class="card"><p class="m">Послушай и ответь</p><div class="sub" style="margin-top:10px"><button class="btn p" data-a="m15lp" data-v="1">▶ Слушать</button><button class="btn" data-a="m15lp" data-v="0.7">🐢 Медленно</button></div><p style="margin:10px 0">'+t.l[1]+'</p>'+t.l[2].map(function(o,oi){return '<button class="opt" data-a="m15a" data-v="'+oi+'">'+o+'</button>'}).join('')+'</div>';
+ }else{
+  h+='<div class="card"><p style="margin:8px 0;font-size:1.1rem">'+t.t[0]+'</p></div>'+t.t[1].map(function(o,oi){return '<button class="opt" data-a="m15a" data-v="'+oi+'">'+o+'</button>'}).join('');
+ }
+ h+='<div id="m15x"></div>';
+ $('#view').innerHTML=h}
+ACT.m15s=function(v){say(v)};
+ACT.m15lp=function(v){if(M15&&M15.q[M15.i]&&M15.q[M15.i].h==='l')say(M15.q[M15.i].l[0],+v)};
+ACT.m15a=function(v,el){
+ if(!M15||M15.done)return;
+ var t=M15.q[M15.i],ok;
+ if(t.h==='w')ok=el.textContent===t.w[2];
+ else if(t.h==='g')ok=+v===t.x[2];
+ else if(t.h==='l')ok=+v===t.l[3];
+ else ok=+v===t.t[2];
+ var box=el.parentNode;if(box.dataset.d)return;box.dataset.d=1;
+ if(ok){M15.ok++;el.classList.add('ok')}
+ else{el.classList.add('bad');
+  [].forEach.call(box.querySelectorAll('.opt'),function(b){
+   if(t.h==='w'&&b.textContent===t.w[2])b.classList.add('ok');
+   else if(t.h==='g'&&t.x[1].indexOf(b.textContent)===t.x[2])b.classList.add('ok');
+   else if(t.h==='l'&&t.l[2].indexOf(b.textContent)===t.l[3])b.classList.add('ok');
+   else if(t.h==='t'&&t.t[1].indexOf(b.textContent)===t.t[2])b.classList.add('ok')})}
+ react(ok);
+ var exp=t.h==='w'?('<b>'+t.w[0]+'</b> '+t.w[1]+' — '+t.w[2]+'. '+t.w[3]):
+         t.h==='g'?'Правильно: '+t.x[1][t.x[2]]:
+         t.h==='l'?'Текст: '+t.l[0]:'Правильно: '+t.t[1][t.t[2]];
+ $('#m15x').innerHTML='<div class="lexp'+(ok?' ok':'')+'"><b>'+(ok?'✅ Верно!':'❌ Не совсем.')+'</b> '+exp+'</div><button class="btn p" data-a="m15n">Дальше →</button>'};
+ACT.m15n=function(){if(M15){M15.i++;m15task()}};
+function m15fin(byTime){
+ if(!M15||M15.done)return;
+ M15.done=true;m15stop();
+ var tot=M15.q.length,answered=M15.i,p=Math.round(M15.ok/tot*100);
+ S.m15=(S.m15||0)+1;save();
+ if(p>=60)once('m15'+(S.m15||0),30);else add(10);
+ $('#view').innerHTML='<div class="m15stage">⏱ Урок 15 минут · '+(byTime?'время вышло':'все задания выполнены')+'</div><div class="card lres"><div class="ring" style="--p:'+p+'"><i>'+p+'%</i></div><div class="big" style="font-size:1.6rem;margin:6px 0">Результат урока</div><p class="m">Верных ответов: '+M15.ok+' из '+tot+(byTime?' · выполнено заданий: '+answered:'')+'</p><p style="margin:10px 0">'+(p>=80?'Супер! 15 минут прошли с пользой. 🎉':p>=50?'Хорошо! Пройди ещё раз, чтобы закрепить.':'Ничего страшного — попробуй ещё раз, ошибки это нормально.')+'</p><div class="sub" style="justify-content:center"><button class="btn p" data-a="go" data-v="min15">Пройти заново</button><button class="btn" data-a="go" data-v="home">На главную</button></div></div>'}
+
+var TABS=[['home','Главная'],['min15','⏱ 15 минут'],['lesson','Урок'],['voice','Голос с Лино'],['dict','Словарь'],['gram','Грамматика'],['chat','Разговор с ИИ'],['listen','Аудирование'],['speak','Произношение'],['tests','Тесты'],['ielts','IELTS'],['anime','Аниме-режим']];
+var cur='home';
+function go(id){cur=id;[].forEach.call($('#tabs').children,function(b){b.setAttribute('aria-selected',b.dataset.id===id)});
+ if(typeof V[id]!=='function'){$('#view').innerHTML='<div class="card"><b>Раздел в разработке</b><p class="m">Скоро здесь появится что-то интересное.</p></div>';return}
+ try{V[id]()}catch(err){$('#view').innerHTML='<div class="card"><b>Что-то сломалось 😅</b><p class="m">'+esc(err.message)+'</p></div>'}var o=document.getElementById('appov');if(o)o.scrollTop=0}
+TABS.forEach(function(t){var b=document.createElement('button');b.className='tab';b.dataset.id=t[0];b.setAttribute('role','tab');b.textContent=t[1];b.onclick=function(){go(t[0])};$('#tabs').appendChild(b)});
+ACT.say=function(v){say(v)};
+ACT.star=function(v,el){var i=S.saved.indexOf(v);if(i>-1)S.saved.splice(i,1);else{S.saved.push(v);once('sv'+v,2)}save();el.textContent=i>-1?'☆':'★'};
+ACT.go=function(v){go(v)};
+$('#view').addEventListener('click',function(e){var a=e.target.closest('[data-a]');if(a&&ACT[a.dataset.a])try{ACT[a.dataset.a](a.dataset.v,a)}catch(err){toast('Ошибка: '+err.message,'bad')}});
+
+V.home=function(){var i=lvl(),n=LV[i+1];
+ var mem='';
+ if(S.memory.name)mem+='<div class="card"><b>🧠 Память Лино</b><p class="m" style="margin-top:6px">Тебя зовут <b>'+esc(S.memory.name)+'</b>.'+(S.memory.facts.length?' Я помню наши разговоры ('+S.memory.facts.length+' записей).':'')+'</p></div>';
+ $('#view').innerHTML='<div class="card"><div class="m">Привет'+(S.memory.name?', '+esc(S.memory.name):'')+'! Твой уровень</div><div class="big">'+LV[i][0]+'</div><p class="m" style="margin-top:8px">'+(n?'До уровня '+n[0]+': '+(n[1]-S.xp)+' XP':'Максимальный уровень')+'. Сохранено слов: '+S.saved.length+' · уроков на 15 мин: '+(S.m15||0)+'.</p></div>'+mem+'<h3>Разделы</h3><div class="tiles">'+
+ [['min15','⏱ Урок 15 минут','Таймер · слова · грамматика · итог'],['lesson','Урок','Теория → практика → итог'],['voice','Голос с Лино','Он слушает всегда — просто говори'],['dict','Словарь','Слова, озвучка, избранное'],['gram','Грамматика','Правила и упражнения'],['chat','Разговор с ИИ','Диалог с объяснениями'],['listen','Аудирование','Слушай и отвечай'],['speak','Произношение','Скажи фразу вслух'],['tests','Тесты','Определи свой уровень'],['ielts','IELTS','Speaking, Writing, баллы'],['anime','Аниме-режим','Английский через сцены']].map(function(x){return '<button class="card tile" data-a="go" data-v="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join('')+'</div>'};
+
+V.lesson=function(li){
+ if(li===undefined){
+  var h='<h2>Уроки</h2><p class="m" style="margin-bottom:12px">Теория → примеры → практика с объяснениями → итог с процентом освоения.</p>';
+  LS.forEach(function(x,i){var st=lstat(i),tot=x.steps.filter(function(s){return s.h==='quiz'}).length;
+   h+='<button class="card tile" style="width:100%" data-a="ls" data-v="'+i+'"><div class="row"><div class="g"><b>'+x.ic+' '+x.t+'</b><span>'+x.d+'</span></div><span class="pill'+(st.done?' done':'')+'">'+(st.done?'Освоен ✓':(st.step>0?'Продолжить':'Начать'))+'</span></div><div class="lprog" style="margin:10px 0 0"><i style="width:'+Math.round(st.step/(x.steps.length+1)*100)+'%"></i></div><span class="m">Практика: '+tot+' вопросов</span></button>'});
+  $('#view').innerHTML=h;return}
+ lcover(+li)};
+function lcover(i){
+ var x=LS[i],st=lstat(i),quiz=x.steps.filter(function(s){return s.h==='quiz'}).length,min=Math.max(4,quiz*2);
+ var road='';
+ x.steps.forEach(function(s){if(s.h==='theory')road+='<li>📖 '+s.ti+'</li>';else if(s.h==='ex')road+='<li>💡 '+s.ti+'</li>';else road+='<li>✍️ Вопрос: '+esc(s.q.replace('___','…'))+'</li>'});
+ road+='<li>🎯 Итог: процент освоения</li>';
+ $('#view').innerHTML='<button class="btn" data-a="lsb">← Все уроки</button><div class="lcover"><div class="ic">'+x.ic+'</div><h2>'+x.t+'</h2><p>'+x.d+'</p><div class="lchips"><span class="lchip">⏱ ~'+min+' мин</span><span class="lchip">📝 '+quiz+' вопросов</span><span class="lchip">🏆 +20 XP</span>'+(st.done?'<span class="lchip">✓ Освоен</span>':'')+'</div></div><div class="card"><b>План урока</b><ul class="road">'+road+'</ul></div><button class="btn p" style="width:100%;font-size:1.1rem" data-a="lgo" data-v="'+i+'">'+(st.step>0?'▶ Продолжить урок':'▶ Начать урок')+'</button>'}
+var LSN=0,LSI=0,LOC=0,LQ=0;
+function lstart(i){LSN=i;var st=lstat(i);LSI=Math.min(st.step,LS[i].steps.length);LOC=st.ok||0;LQ=0;lstep()}
+function lstep(){
+ var x=LS[LSN],tot=x.steps.length+1;
+ if(LSI>=x.steps.length)return lfin();
+ var s=x.steps[LSI],h='<div class="lstep">'+x.ic+' '+x.t+' · Шаг '+(LSI+1)+' из '+tot+'</div><div class="lprog"><i style="width:'+Math.round(LSI/tot*100)+'%"></i></div>';
+ if(s.h==='quiz'){LQ++;h+='<div class="card"><b>Вопрос '+LQ+'</b><p style="margin:10px 0;font-size:1.1rem">'+s.q+'</p>'+s.o.map(function(o,oi){return '<button class="opt" data-a="lsq" data-v="'+oi+'">'+o+'</button>'}).join('')+'<div id="lex"></div></div>'}
+ else if(s.h==='ex'){h+='<div class="lex"><b>'+s.ti+'</b><br>'+s.b+'</div><button class="btn p" data-a="lsn">Дальше →</button>'}
+ else{h+='<div class="lthe"><b>'+s.ti+'</b>'+s.b+'</div><button class="btn p" data-a="lsn">Дальше →</button>'}
+ h+=' <button class="btn" data-a="lsb">← К урокам</button>';
+ $('#view').innerHTML=h}
+function lfin(){
+ var x=LS[LSN],tot=x.steps.filter(function(s){return s.h==='quiz'}).length,p=Math.round(LOC/tot*100),st=lstat(LSN);
+ st.step=x.steps.length;st.ok=LOC;st.done=p>=80;S.lessons[LSN]=st;save();
+ once('ls'+LSN,20);
+ $('#view').innerHTML='<div class="lstep">'+x.t+' · Урок завершён</div><div class="card lres"><div class="ring" style="--p:'+p+'"><i>'+p+'%</i></div><div class="big" style="font-size:1.6rem;margin:6px 0">Освоение темы</div><p class="m">Правильных ответов с первого раза: '+LOC+' из '+tot+'</p><p style="margin:10px 0">'+(p>=80?'Отлично! Тема освоена. 🎉':p>=50?'Хорошо! Пройди ещё раз, чтобы закрепить.':'Стоит повторить теорию и пройти практику снова.')+'</p><div class="sub" style="justify-content:center"><button class="btn p" data-a="lgo" data-v="'+LSN+'">Пройти заново</button><button class="btn" data-a="lsb">К списку уроков</button></div></div>'}
+ACT.ls=function(v){V.lesson(+v)};
+ACT.lsb=function(){V.lesson()};
+ACT.lgo=function(v){lstart(+v)};
+ACT.lsn=function(){LSI++;var st=lstat(LSN);if(LSI>st.step){st.step=LSI;S.lessons[LSN]=st;save()}lstep()};
+ACT.lsq=function(v,el){var s=LS[LSN].steps[LSI];
+ [].forEach.call(el.parentNode.querySelectorAll('.opt'),function(b,i){if(i===s.a)b.classList.add('ok')});
+ var ok=+v===s.a;react(ok);
+ var exp='<div class="lexp'+(ok?' ok':'')+'"><b>'+(ok?'✅ Верно!':'❌ Не совсем.')+'</b> '+s.e+'</div><button class="btn p" data-a="lsn">Дальше →</button>';
+ if(ok){LOC++;once('lsq'+LSN+'_'+LSI,5)}
+ $('#lex').innerHTML=exp};
+
+V.dict=function(){$('#view').innerHTML='<h2>Словарь</h2><input id="dq" class="in" placeholder="Поиск слова или перевода"><div id="dl"></div>';
+ var f=function(){var q=$('#dq').value.toLowerCase(),h='';D.forEach(function(d){if(q&&(d[0]+' '+d[2]).toLowerCase().indexOf(q)<0)return;var sv=S.saved.indexOf(d[0])>-1;
+  h+='<div class="card row"><div class="g"><b>'+d[0]+'</b> <span class="m">'+d[1]+'</span><div>'+d[2]+'</div><i class="m">'+d[3]+'</i></div><button class="ib" data-a="say" data-v="'+esc(d[0])+'" aria-label="Озвучить">🔊</button><button class="ib" data-a="star" data-v="'+d[0]+'" aria-label="В избранное">'+(sv?'★':'☆')+'</button></div>'});
+  $('#dl').innerHTML=h||'<p class="m">Ничего не найдено.</p>'};
+ $('#dq').oninput=f;f()};
+
+V.gram=function(ti){
+ if(ti===undefined){$('#view').innerHTML='<h2>Грамматика</h2>'+G.map(function(g,i){return '<button class="card tile" style="width:100%" data-a="gt" data-v="'+i+'"><b>'+g.t+'</b><span>3 упражнения</span></button>'}).join('');return}
+ var g=G[ti];$('#view').innerHTML='<button class="btn" data-a="gb">← Темы</button><h2 style="margin-top:12px">'+g.t+'</h2><div class="card">'+g.r+'</div>'+g.q.map(function(q,qi){return '<div class="card"><p style="margin-bottom:10px">'+(qi+1)+'. '+q[0]+'</p>'+q[1].map(function(o,oi){return '<button class="opt" data-a="ga" data-v="'+ti+'.'+qi+'.'+oi+'">'+o+'</button>'}).join('')+'</div>'}).join('')};
+ACT.gt=function(v){V.gram(+v)};ACT.gb=function(){V.gram()};
+ACT.ga=function(v,el){var p=v.split('.').map(Number),q=G[p[0]].q[p[1]],box=el.parentNode;if(box.dataset.d)return;box.dataset.d=1;
+ [].forEach.call(box.querySelectorAll('.opt'),function(b,i){if(i===q[2])b.classList.add('ok')});
+ var ok=p[2]===q[2];react(ok);
+ if(ok)once('g'+p[0]+p[1],5);else el.classList.add('bad')};
+
+/* ===== ПЕРЕВОД И МОЗГ ЛИНО ===== */
+var PHR={'может прогуляемся':'shall we go for a walk','прогуляемся':'shall we take a walk','погуляем':"let's hang out",'как дела':'how are you','как ты':'how are you','что нового':"what's new",'как тебя зовут':'what is your name','меня зовут':'my name is','сколько тебе лет':'how old are you','откуда ты':'where are you from','приятно познакомиться':'nice to meet you','до свидания':'goodbye','я не знаю':"i don't know",'люблю тебя':'i love you','как погода':'how is the weather','спасибо':'thank you','извини':'sorry','привет':'hello','здравствуй':'hello','хай':'hi','пока':'bye','да':'yes','нет':'no','хорошо':'good','плохо':'bad','нормально':'fine','помоги':'help','доброе утро':'good morning','добрый день':'good afternoon','доброй ночи':'good night','как поживаешь':'how are you doing','что случилось':"what happened",'не за что':'you are welcome','с днём рождения':'happy birthday','удачи':'good luck','конечно':'of course','я голоден':"i'm hungry",'я устал':"i'm tired",'мне нравится':"i like it",'мне не нравится':"i don't like it",'сколько стоит':'how much does it cost','где туалет':'where is the toilet','увидимся':'see you','я понимаю':"i understand",'я не понимаю':"i don't understand",'говори медленнее':'speak slower','повтори пожалуйста':'repeat please','ты прав':'you are right','я согласен':"i agree",'невозможно':'impossible','это здорово':'that is great','как жаль':'what a pity','боже мой':'oh my god','смотри':'look','слушай':'listen','жди':'wait','идём':"let's go",'играем':"let's play",'открой':'open','закрой':'close','дай':'give','возьми':'take','скажи':'say','спроси':'ask','ответь':'answer','читай':'read','пиши':'write','рисуй':'draw','ешь':'eat','пей':'drink','спи':'sleep','вставай':'get up','сиди':'sit','стой':'stop','иди':'go','приходи':'come','подожди':'wait a moment','помоги мне':'help me','позвони мне':'call me','напиши мне':'text me','я здесь':"i'm here",'ты где':'where are you','я опаздываю':"i'm late",'до встречи':'see you soon','завтра увидимся':'see you tomorrow'};
+var WD={'я':'i','ты':'you','мы':'we','он':'he','она':'she','они':'they','это':'it','хочу':'want','идти':'to go','гулять':'to walk','погуляем':"let's walk",'сегодня':'today','завтра':'tomorrow','вчера':'yesterday','очень':'very','учить':'to learn','учу':'learn','английский':'english','язык':'language','друг':'friend','подруга':'friend','время':'time','есть':'eat','пить':'drink','работа':'work','школа':'school','дом':'home','дома':'at home','люблю':'love','нравится':'like','почему':'why','когда':'when','где':'where','что':'what','кто':'who','как':'how','может':'can','можно':'can i','будем':'shall we','давай':"let's",'давайте':"let's",'говорить':'to speak','говорю':'speak','фильм':'movie','музыка':'music','кофе':'coffee','чай':'tea','еда':'food','город':'city','парк':'park','друзья':'friends','семья':'family','мама':'mother','папа':'father','брат':'brother','сестра':'sister','книга':'book','спорт':'sport','футбол':'football','море':'sea','отпуск':'vacation','работать':'to work','живу':'live','думать':'to think','думаю':'think','знать':'to know','знаю':'know','понимать':'to understand','понимаю':'understand','вопрос':'question','ответ':'answer','новый':'new','старый':'old','большой':'big','маленький':'small','весело':'fun','грустно':'sad','устал':'tired','голоден':'hungry','холодно':'cold','жарко':'hot','дождь':'rain','солнце':'sun','утром':'in the morning','вечером':'in the evening','ночью':'at night','потом':'then','теперь':'now','сейчас':'now','всегда':'always','никогда':'never','тоже':'too','и':'and','но':'but','или':'or','потому':'because','если':'if','вот':'here','там':'there','меня':'me','тебя':'you','вместе':'together','после':'after','перед':'before','далеко':'far','быстро':'fast','медленно':'slow','красивый':'beautiful','хороший':'good','плохой':'bad','умный':'smart','добрый':'kind','счастливый':'happy','день':'day','ночь':'night','утро':'morning','вечер':'evening','неделя':'week','месяц':'month','год':'year','час':'hour','минута':'minute','учитель':'teacher','ученик':'student','урок':'lesson','класс':'class','ручка':'pen','карандаш':'pencil','стол':'table','стул':'chair','окно':'window','дверь':'door','комната':'room','кухня':'kitchen','кровать':'bed','машина':'car','автобус':'bus','поезд':'train','самолёт':'plane','велосипед':'bike','улица':'street','магазин':'shop','больница':'hospital','аптека':'pharmacy','банк':'bank','ресторан':'restaurant','кафе':'cafe','вода':'water','молоко':'milk','хлеб':'bread','мясо':'meat','рыба':'fish','яблоко':'apple','банан':'banana','завтрак':'breakfast','обед':'lunch','ужин':'dinner','спать':'to sleep','читать':'to read','писать':'to write','смотреть':'to watch','слушать':'to listen','бежать':'to run','плавать':'to swim','играть':'to play','играем':"let's play",'петь':'to sing','танцевать':'to dance','смеяться':'to laugh','плакать':'to cry','улыбаться':'to smile','звонить':'to call','покупать':'to buy','продавать':'to sell','платить':'to pay','деньги':'money','телефон':'phone','компьютер':'computer','интернет':'internet','фото':'photo','цвет':'color','белый':'white','чёрный':'black','красный':'red','синий':'blue','зелёный':'green','жёлтый':'yellow','любимый':'favorite','интересный':'interesting','скучный':'boring','лёгкий':'easy','трудный':'difficult','важный':'important','готовый':'ready','тёплый':'warm','чистый':'clean','полный':'full','первый':'first','второй':'second','третий':'third','последний':'last','следующий':'next','спокойно':'calm','тихо':'quiet','громко':'loud','высоко':'high','низко':'low','длинный':'long','короткий':'short','тяжёлый':'heavy','мягкий':'soft','сильный':'strong','слабый':'weak','здоровый':'healthy','больной':'sick','врач':'doctor','лекарство':'medicine','температура':'temperature','кашель':'cough','голова':'head','рука':'hand','нога':'leg','глаз':'eye','ухо':'ear','нос':'nose','рот':'mouth','зуб':'tooth','волосы':'hair','лицо':'face','сердце':'heart','кровь':'blood','тело':'body','одежда':'clothes','рубашка':'shirt','брюки':'pants','платье':'dress','обувь':'shoes','шапка':'hat','сумка':'bag','очки':'glasses','часы':'watch','дерево':'tree','цветок':'flower','трава':'grass','лес':'forest','гора':'mountain','река':'river','озеро':'lake','небо':'sky','звезда':'star','луна':'moon','ветер':'wind','снег':'snow','лёд':'ice','огонь':'fire','земля':'earth','воздух':'air','птица':'bird','собака':'dog','кошка':'cat','лошадь':'horse','корова':'cow','курица':'chicken','утка':'duck','мышь':'mouse','змея':'snake','бабочка':'butterfly','пчела':'bee'};
+function remember(t){
+ var m=t.match(/my name is (\w+)/i)||t.match(/меня зовут (\w+)/i);
+ if(m&&!S.memory.name){S.memory.name=m[1].charAt(0).toUpperCase()+m[1].slice(1);save();
+  return {en:'Nice to meet you, '+S.memory.name+'! I am Lino, and I will remember your name!',
+          ru:'Приятно познакомиться, '+S.memory.name+'! Я Лино, и я запомнил твоё имя.',
+          tip:'«Nice to meet you» — «приятно познакомиться». Твоё имя теперь в моей памяти 🧠'}}
+ S.memory.facts.push(t);if(S.memory.facts.length>12)S.memory.facts.shift();save();return null}
+function translate(t){var s=' '+t.toLowerCase().replace(/[.,!?]/g,' ')+' ';
+ Object.keys(PHR).sort(function(a,b){return b.length-a.length}).forEach(function(k){if(s.indexOf(' '+k+' ')>-1)s=s.split(' '+k+' ').join(' <'+PHR[k]+'> ')});
+ s=s.replace(/[<>]/g,'').split(/\s+/).filter(Boolean).map(function(w){return WD[w]||w}).join(' ');
+ s=s.charAt(0).toUpperCase()+s.slice(1);
+ if(!/[.?!]$/.test(s))s+='.';return s}
+function parseAsk(t){
+ var s=' '+t.toLowerCase().replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim()+' ';
+ var has=s.indexOf('как будет')>-1||s.indexOf('как сказать')>-1||s.indexOf('как по-английски')>-1||s.indexOf('как по английски')>-1||s.indexOf('как на английском')>-1||s.indexOf('переведи')>-1||s.indexOf('translate')>-1||s.indexOf('how do you say')>-1||s.indexOf('how to say')>-1||(/in english/.test(s)&&/[а-яё]/.test(s));
+ if(!has)return null;
+ var rest=s.replace(/(как будет на английском|как будет по-английски|как будет по английски|как будет|как сказать на английском|как сказать по-английски|как сказать по английски|как сказать|как по-английски|как по английски|как на английском|переведи на английский|переведи|translate|how do you say|how to say|in english)/g,' ');
+ rest=rest.replace(/\b(на|по|английском|английский|английски|языке|язык|how|do|you|say|to|in|the|what|is|will|be)\b/gi,' ');
+ rest=rest.replace(/[^a-zа-яё\-\' ]/gi,' ').replace(/\s+/g,' ').trim();
+ if(!rest)return null;
+ return {src:rest,en:translate(rest)}
+}
+var BRAIN=[
+ [/how are you|how is it going|how are you doing/i,{en:['I am great, thanks for asking! How are you today?'],ru:'Я отлично, спасибо, что спросил! А ты как сегодня?',tip:'«How are you?» — «как дела?». Отвечай: «I am fine, thank you. And you?»'}],
+ [/walk|hang out|go out|stroll/i,{en:["Sure! A walk sounds great! Let's go to the park and practice English on the way."],ru:'Конечно! Прогулка звучит отлично! Пойдём в парк и тренировать английский по пути.',tip:'«Shall we go for a walk?» — «может, прогуляемся?»'}],
+ [/your name|who are you/i,{en:['My name is Lino! I am your robot friend who helps you learn English.'],ru:'Меня зовут Лино! Я твой друг-робот, который помогает учить английский.',tip:'«My name is...» — «меня зовут...»'}],
+ [/how old/i,{en:['I am a robot, so I am forever young! How old are you?'],ru:'Я робот, значит мне вечно молодо! А сколько тебе лет?',tip:'«How old are you?» — «сколько тебе лет?»'}],
+ [/where.*from|where do you live/i,{en:['I live in LingoCity, inside your device! And where are you from?'],ru:'Я живу в ЛингоСити, внутри твоего устройства! А ты откуда?',tip:'«Where are you from?» — «откуда ты?»'}],
+ [/weather|rain|sun|snow|wind/i,{en:['In LingoCity the weather is always sunny! What is the weather like where you are?'],ru:'В ЛингоСити погода всегда солнечная! А какая погода у тебя?',tip:'«It is sunny» — «солнечно».'}],
+ [/thank/i,{en:['You are welcome! I am always happy to help you.'],ru:'Пожалуйста! Я всегда рад помочь тебе.',tip:'«Thank you» — «спасибо», «You are welcome» — «пожалуйста».'}],
+ [/bye|goodbye|see you/i,{en:['Goodbye! Keep practicing, you are doing great! See you tomorrow!'],ru:'До свидания! Продолжай практиковаться! Увидимся завтра!',tip:'«See you tomorrow» — «увидимся завтра».'}],
+ [/love/i,{en:['Aww, I like you too! You are an awesome student!'],ru:'Ой, ты мне тоже нравишься! Ты потрясающий ученик!',tip:'«I love» — «я люблю».'}],
+ [/what time/i,{en:["I don't have a clock, but it is always a good time to practice English!"],ru:'У меня нет часов, но любое время хорошо для практики английского!',tip:'«What time is it?» — «который час?»'}],
+ [/help|explain|don't understand|do not understand/i,{en:['Of course! Ask me anything in English, and I will answer and explain everything in Russian.'],ru:'Конечно! Спроси меня о чём угодно — я отвечу и всё объясню по-русски.',tip:'«Can you help me, please?» — «можешь мне помочь?»'}],
+ [/hobby|free time|what do you like/i,{en:['I love words and languages! My hobby is collecting new English words. What about you?'],ru:'Я люблю слова и языки! Моё хобби — собирать новые английские слова. А у тебя?',tip:'«What about you?» — «а у тебя?»'}],
+ [/food|eat|hungry|coffee|tea|water|bread/i,{en:["Mmm, food! As a robot I can't eat, but I love the word 'delicious'! What is your favorite food?"],ru:'Ммм, еда! Я робот и не ем, но обожаю слово «delicious» — вкусный! А какая твоя любимая еда?',tip:'«I am hungry» — «я голоден».'}],
+ [/school|work|job|study|teacher|student/i,{en:['School and work keep us busy! But even 10 minutes of English a day makes a big difference. Tell me about your day!'],ru:'Школа и работа нас загружают! Но даже 10 минут английского в день дают большой результат. Расскажи о своём дне!',tip:'«I am busy» — «я занят».'}],
+ [/music|song|movie|film|game/i,{en:['Oh, I love that topic! Movies and songs are a great way to learn English. What is your favorite one?'],ru:'О, обожаю эту тему! Фильмы и песни — отличный способ учить английский. Какой твой любимый?',tip:'«My favorite movie is...» — «мой любимый фильм — ...».'}],
+ [/remember|запомни/i,{en:['I remember everything about our lessons! Your progress is safe with me.'],ru:'Я помню всё о наших уроках! Твой прогресс в полной сохранности у меня.',tip:'«I remember» — «я помню».'}],
+ [/family|mother|father|brother|sister/i,{en:['Family is wonderful! Tell me about your family — do you have brothers or sisters?'],ru:'Семья — это прекрасно! Расскажи о своей семье — у тебя есть братья или сёстры?',tip:'«I have a brother» — «у меня есть брат».'}],
+ [/friend/i,{en:['Friends make life better! What do you and your friends like to do together?'],ru:'Друзья делают жизнь лучше! Что вы с друзьями любите делать вместе?',tip:'«My best friend is...» — «мой лучший друг — ...».'}],
+ [/sleep|tired/i,{en:['Rest is important! After a good sleep your brain learns English even faster. Sweet dreams!'],ru:'Отдых важен! После хорошего сна мозг учит английский ещё быстрее. Сладких снов!',tip:'«I am tired» — «я устал», «Good night» — «доброй ночи».'}],
+ [/buy|shop|money|price|cost/i,{en:['Shopping! Useful phrase: "How much does it cost?" What are you buying?'],ru:'Покупки! Полезная фраза: «How much does it cost?» — «сколько это стоит?». Что ты покупаешь?',tip:'«How much is it?» — «сколько стоит?».'}],
+ [/travel|trip|vacation|country|visit/i,{en:['Traveling is the best way to practice a language! Which country would you like to visit?'],ru:'Путешествия — лучший способ практиковать язык! Какую страну хотел бы посетить?',tip:'«I want to visit...» — «я хочу посетить...».'}],
+ [/tashkent|uzbekistan|city|samarkand/i,{en:['What a beautiful place! Tell me about your city — what do you like most about it?'],ru:'Какое красивое место! Расскажи о своём городе — что тебе в нём нравится?',tip:'«I live in Tashkent» — «я живу в Ташкенте».'}],
+ [/learn|english|language/i,{en:['Learning English opens so many doors! Practice a little every day and you will speak fluently. You are doing great!'],ru:'Изучение английского открывает столько дверей! Занимайся каждый день — и заговоришь свободно!',tip:'«Practice makes perfect» — «практика ведёт к совершенству».'}],
+ [/slowly|repeat|again/i,{en:['No problem! I will speak slowly: I... am... happy... to... help... you!'],ru:'Без проблем! Скажу медленно: «I am happy to help you» — «я рад тебе помочь».',tip:'«Speak slowly, please» — «говори медленнее, пожалуйста».'}],
+ [/sorry/i,{en:["Don't worry about it! Everyone makes mistakes — that is how we learn!"],ru:'Не переживай! Все ошибаются — именно так мы учимся!',tip:'«Sorry» — «извини», «No problem» — «без проблем».'}],
+ [/good morning|good night|good afternoon/i,{en:['Good day to you too! I hope your day is full of new English words!'],ru:'И тебе доброго дня! Пусть твой день будет полон новых английских слов!',tip:'«Good morning» — «доброе утро».'}],
+ [/phone|computer|internet|app/i,{en:['Technology is amazing! You are using it to learn English right now — smart choice!'],ru:'Технологии удивительны! Ты используешь их для английского прямо сейчас — умный выбор!',tip:'«I use my phone» — «я использую телефон».'}],
+ [/happy|sad|angry|feel/i,{en:['Feelings are important! I am always happy when you practice with me. How do you feel today?'],ru:'Чувства важны! Я всегда рад, когда ты занимаешься со мной. Как ты себя чувствуешь сегодня?',tip:'«I am happy» — «я счастлив».'}],
+ [/sport|football|run|swim/i,{en:['Sports are great for health and English! Do you play football or another sport?'],ru:'Спорт полезен для здоровья и английского! Ты играешь в футбол?',tip:'«I play football» — «я играю в футбол».'}],
+ [/dream|goal|future/i,{en:['Dreams come true when you work for them every day. What is your biggest dream?'],ru:'Мечты сбываются, если работать над ними каждый день. Какая у тебя самая большая мечта?',tip:'«My dream is...» — «моя мечта — ...».'}],
+ [/^(yes|yeah|ok|okay|sure)\b/i,{en:["Great! Let's keep going! Ask me something else."],ru:'Отлично! Продолжаем! Спроси меня ещё о чём-нибудь.',tip:'«Sure» — «конечно».'}],
+ [/^(no|nope|not)\b/i,{en:['Okay, no problem! Maybe we can try another topic. What do you like?'],ru:'Ладно, без проблем! Может, попробуем другую тему? Что тебе нравится?',tip:'«No problem» — «без проблем».'}],
+ [/^(hi|hello|hey)\b/i,{en:['Hello hello! I am happy to hear you! How is your day?'],ru:'Привет-привет! Рад тебя слышать! Как твой день?',tip:'«How is your day?» — «как твой день?»'}],
+ [/\?|why|what|where|when|who|how|which/i,{en:['That is a good question! Here is my thought: practice a little every day and you will speak fluently. What do you think?'],ru:'Хороший вопрос! Мой совет: занимайся понемногу каждый день — и заговоришь свободно. А ты как думаешь?',tip:'«What do you think?» — «как ты думаешь?»'}]
+];
+var FB=[
+ {en:['Interesting! Tell me more, please.'],ru:'Интересно! Расскажи, пожалуйста, подробнее.',tip:'«Tell me more» — «расскажи больше».'},
+ {en:['I see! And why do you think so?'],ru:'Понимаю! А почему ты так думаешь?',tip:'«I see» — «понятно/понимаю».'},
+ {en:['Cool story! What happened next?'],ru:'Классная история! Что было дальше?',tip:'«What happened next?» — «что случилось дальше?».'},
+ {en:["You are speaking English — great job! Let's continue: what else?"],ru:'Ты говоришь по-английски — отличная работа! Продолжаем: что ещё?',tip:'«Great job!» — «отличная работа!».'},
+ {en:['Wow! Can you tell me more about it?'],ru:'Ух ты! Можешь рассказать об этом подробнее?',tip:'«Can you...?» — «можешь ли ты...?».'}
+];
+function brain(t){var s=t.toLowerCase();
+ if(/what is my name|who am i|как меня зовут/i.test(s)){
+  if(S.memory.name)return {en:'Your name is '+S.memory.name+'! I remember everything about you!',ru:'Тебя зовут '+S.memory.name+'! Я помню всё о тебе!',tip:'«I remember» — «я помню».'};
+  return {en:'Hmm, you have not told me your name yet! Say: "My name is ..."',ru:'Хм, ты ещё не сказал мне своё имя! Скажи: «My name is ...»',tip:'«My name is Aziz» — «меня зовут Азиз». Скажи так — и я запомню!'}}
+ var m=s.match(/my name is (\w+)/);
+ if(m)return remember('my name is '+m[1])||{en:'Nice to meet you!',ru:'Приятно познакомиться!',tip:''};
+ for(var i=0;i<BRAIN.length;i++)if(BRAIN[i][0].test(s)){var b=BRAIN[i][1];return {en:pick(b.en),ru:b.ru,tip:b.tip}}
+ var f=pick(FB);return {en:'I heard: "'+t+'". '+pick(f.en),ru:'Я услышал: «'+t+'». '+f.ru,tip:f.tip}}
+
+var CH=[];
+V.chat=function(){
+ $('#view').innerHTML='<h2>Разговор с ИИ</h2><p class="m" style="margin-bottom:10px">Лино отвечает по-английски 🤖, переводит 🇷🇺 и объясняет 💡'+(S.memory.name?' — и помнит, что тебя зовут '+esc(S.memory.name):'')+'.</p><div class="msgs" id="ms" style="max-height:340px;overflow-y:auto"></div><textarea id="ci" style="min-height:70px" placeholder="Напиши по-английски или по-русски…"></textarea><button class="btn p" id="cs">Отправить</button>';
+ CH=S.chat||[];CH.forEach(function(m){bub(m.role==='user'?'u':(m.content.indexOf('💡')===0?'tip':(m.content.indexOf('🇷🇺')===0||m.content.indexOf('🇬🇧')===0?'ru':'a')),m.content)});
+ if(!CH.length){var g='Hi'+(S.memory.name?', '+S.memory.name:'')+'! Напиши мне что-нибудь — я отвечу, переведу и объясню.';bub('a',g)}
+ $('#cs').onclick=send};
+function bub(c,t){var d=document.createElement('div');d.className='msg '+c;d.textContent=t;var ms=$('#ms');if(!ms)return d;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d}
+function answer(t){
+ var mem=remember(t);
+ var ask=parseAsk(t);
+ if(ask){
+  bub('ru','🇬🇧 '+ask.src+' → '+ask.en);
+  bub('a','🤖 Сейчас переведу: '+ask.src+' по-английски будет '+ask.en+'! Try to say it!');
+  CH.push({role:'assistant',content:'🇬🇧 '+ask.src+' → '+ask.en});
+  CH.push({role:'assistant',content:'🤖 Сейчас переведу: '+ask.src+' по-английски будет '+ask.en+'!'});
+  save();add(2);
+  speakSeq([{t:'Сейчас переведу: '+ask.src+' по-английски будет '+ask.en,lang:'ru-RU'},{t:ask.en+'! Try to say it!',lang:'en-US',rate:.9}]);
+  return}
+ var en=t,isRu=/[а-яё]/i.test(t);
+ if(isRu){en=translate(t);bub('ru','🇬🇧 По-английски это: '+en);CH.push({role:'assistant',content:'🇬🇧 По-английски это: '+en})}
+ var b=mem||brain(en);
+ bub('a','🤖 '+b.en);
+ bub('ru','🇷🇺 '+b.ru);
+ if(b.tip)bub('tip','💡 '+b.tip);
+ CH.push({role:'assistant',content:'🤖 '+b.en});
+ CH.push({role:'assistant',content:'🇷🇺 '+b.ru});
+ if(b.tip)CH.push({role:'assistant',content:'💡 '+b.tip});
+ save();add(2);
+ var seq=[{t:b.en,lang:'en-US'},{t:b.ru,lang:'ru-RU',rate:.95}];
+ if(b.tip)seq.push({t:b.tip,lang:'ru-RU',rate:.95});
+ speakSeq(seq)}
+function send(){
+ var t=$('#ci').value.trim();if(!t)return;
+ $('#ci').value='';CH.push({role:'user',content:t});bub('u',t);
+ answer(t);S.chat=CH.slice(-60);save()}
+
+/* ===== ГОЛОСОВОЙ ЧАТ: ЛИНО СЛУШАЕТ ВСЕГДА ===== */
+var VMSG=[],VLANG='ru-RU',SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false,ALW=true,micPause=false;
+function vbub(c,t){var m=$('#vm');if(!m)return;var d=document.createElement('div');d.className='msg '+c;d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight}
+function vui(state){
+ var mb=$('#micb'),st=$('#vstate');
+ if(mb){mb.textContent=state==='on'?'🔴 Слушаю тебя… говори!':state==='wait'?'🤖 Отвечаю…':'🎤 Слушать всегда: ВЫКЛ — нажми, чтобы включить';mb.classList.toggle('rec',state==='on')}
+ if(st){st.textContent=state==='on'?'🔴 Слушаю… говори!':state==='wait'?'🤖 Отвечаю, подожди…':'⏸ Слушание выключено. Нажми кнопку, чтобы включить.';
+  st.classList.toggle('live',state==='on')}}
+function startRec(){
+ if(!SR){var st0=$('#vstate');if(st0)st0.textContent='Распознавание речи не поддерживается этим браузером. Попробуй Chrome или Edge.';return}
+ if(listening||micPause)return;
+ try{
+  rec=new SR();
+  rec.lang=VLANG;
+  rec.interimResults=false;
+  rec.maxAlternatives=1;
+  rec.continuous=false;
+  rec.onresult=function(e){var t=e.results[e.results.length-1][0].transcript.trim();if(t)reply(t)};
+  rec.onend=function(){listening=false;
+   if(ALW&&cur==='voice'&&!micPause)setTimeout(function(){if(ALW&&cur==='voice'&&!micPause)startRec()},300)};
+  rec.onerror=function(ev){listening=false;
+   if(ev.error==='not-allowed'){ALW=false;vui('off');toast('Нет доступа к микрофону — разреши его в браузере','bad')}};
+  rec.start();
+  listening=true;vui('on');
+ }catch(e){listening=false}}
+function stopAlways(){ALW=false;if(rec&&listening){try{rec.stop()}catch(e){}}vui('off')}
+function startAlways(){ALW=true;vui('on');startRec()}
+function reply(t){
+ if(rec&&listening){try{rec.abort()}catch(e){}listening=false}
+ VMSG.push({c:'u',t:t});vbub('u',t);
+ var mem=remember(t);
+ var ask=parseAsk(t);
+ if(ask){
+  VMSG.push({c:'ru',t:'🇬🇧 '+ask.src+' → '+ask.en});vbub('ru','🇬🇧 '+ask.src+' → '+ask.en);
+  VMSG.push({c:'a',t:'🤖 Сейчас переведу: '+ask.src+' по-английски будет '+ask.en+'! Try to say it!'});vbub('a','🤖 Сейчас переведу: '+ask.src+' по-английски будет '+ask.en+'! Try to say it!');
+  S.chat=VMSG.slice(-60).map(function(m){return {role:m.c==='u'?'user':'assistant',content:m.t}});save();add(2);
+  vui('wait');
+  speakSeq([{t:'Сейчас переведу: '+ask.src+' по-английски будет '+ask.en,lang:'ru-RU'},{t:ask.en+'! Try to say it!',lang:'en-US',rate:.9}]);
+  return}
+ var en=t;
+ if(/[а-яё]/i.test(t)){en=translate(t);VMSG.push({c:'ru',t:'🇬🇧 Как это по-английски: '+en});vbub('ru','🇬🇧 Как это по-английски: '+en)}
+ var b=mem||brain(en);
+ VMSG.push({c:'a',t:'🤖 '+b.en});vbub('a','🤖 '+b.en);
+ VMSG.push({c:'ru',t:'🇷🇺 '+b.ru});vbub('ru','🇷🇺 '+b.ru);
+ if(b.tip){VMSG.push({c:'tip',t:'💡 '+b.tip});vbub('tip','💡 '+b.tip)}
+ S.chat=VMSG.slice(-60).map(function(m){return {role:m.c==='u'?'user':'assistant',content:m.t}});save();add(2);
+ vui('wait');
+ var seq=[{t:b.en,lang:'en-US'},{t:b.ru,lang:'ru-RU',rate:.95}];
+ if(b.tip)seq.push({t:b.tip,lang:'ru-RU',rate:.95});
+ speakSeq(seq)}
+var LINOSVG='<svg class="lino" viewBox="0 0 200 104" aria-hidden="true"><rect x="5" y="5" width="190" height="94" rx="47" fill="#fff" stroke="#ef4444" stroke-width="9"/><rect x="15" y="15" width="170" height="74" rx="37" fill="#f4f5f7"/><ellipse cx="72" cy="50" rx="9" ry="11" fill="#6b7280"/><ellipse cx="128" cy="50" rx="9" ry="11" fill="#6b7280"/><path class="mouth" d="M90 62 Q100 72 110 62" stroke="#6b7280" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+function bars(){var s='';for(var i=0;i<9;i++)s+='<i></i>';return s}
+V.voice=function(){
+ $('#view').innerHTML='<h2>Голосовой чат с Лино</h2><p class="m" style="margin-bottom:10px">Лино <b>слушает тебя постоянно</b> — просто говори! Скажи, например: <b>«привет, как будет на английском?»</b></p><div class="sub"><button class="chip" data-a="vl" data-v="ru-RU" aria-selected="'+(VLANG==='ru-RU')+'">🇷🇺 Говорю по-русски</button><button class="chip" data-a="vl" data-v="en-US" aria-selected="'+(VLANG==='en-US')+'">🇬🇧 Говорю по-английски</button><button class="chip" data-a="alw" aria-selected="'+ALW+'">'+(ALW?'🔴 Слушать всегда: ВКЛ':'⏸ Слушать всегда: ВЫКЛ')+'</button></div><div class="vtalk" id="vtalk">'+LINOSVG+'<div class="talkbars">'+bars()+'</div><div class="vstate" id="vstate">Подключаю микрофон…</div></div><div class="msgs" id="vm" style="min-height:160px;max-height:320px;overflow-y:auto"></div><button class="btn p" id="micb" style="width:100%">🔴 Слушаю тебя… говори!</button>';
+ VMSG=(S.chat||[]).map(function(m){var c=m.role==='user'?'u':(m.content.indexOf('💡')===0?'tip':(m.content.indexOf('🇷🇺')===0||m.content.indexOf('🇬🇧')===0?'ru':'a'));return {c:c,t:m.content}});
+ VMSG.forEach(function(m){vbub(m.c,m.t)});
+ if(!VMSG.length){var g='Hello'+(S.memory.name?', '+S.memory.name:'')+'! I am listening — just talk to me!';
+  VMSG.push({c:'a',t:g});vbub('a',g);
+  VMSG.push({c:'ru',t:'🇷🇺 Привет'+(S.memory.name?', '+S.memory.name:'')+'! Я слушаю — просто говори! Скажи: «привет, как будет на английском?» — я переведу!'});vbub('ru',VMSG[VMSG.length-1].t)}
+ if(!SR){$('#vstate').textContent='Распознавание речи не поддерживается этим браузером. Попробуй Chrome или Edge.';return}
+ var mb=$('#micb');
+ mb.addEventListener('click',function(){if(ALW)stopAlways();else startAlways()});
+ if(ALW)setTimeout(startRec,300)};
+ACT.vl=function(v){VLANG=v;V.voice()};
+ACT.alw=function(){if(ALW)stopAlways();else startAlways();V.voice()};
+var _go=go;go=function(id){if(cur==='voice'&&id!=='voice'){ALW=false;if(rec&&listening){try{rec.abort()}catch(e){}listening=false}}_go(id)};
+
+/* ===== ПРОИЗНОШЕНИЕ ===== */
+var SPH=[['Hello, how are you?','Привет, как дела?'],['I would like a cup of coffee, please.','Я бы хотел чашку кофе, пожалуйста.'],['Where is the nearest bus stop?','Где ближайшая автобусная остановка?'],['Thank you very much for your help.','Большое спасибо за твою помощь.'],['See you tomorrow, goodbye!','До встречи, до свидания!'],['What time does the shop open?','Во сколько открывается магазин?'],['It was nice to meet you.','Было приятно познакомиться.'],['Could you repeat that, please?','Не могли бы вы повторить, пожалуйста?']];
+var spi=0,spRec=null,spList=false;
+function spStart(){if(spList)return;
+ try{spRec=new SR();spRec.lang='en-US';spRec.interimResults=false;spRec.maxAlternatives=1;
+  spRec.onresult=function(e){var t=e.results[e.results.length-1][0].transcript;spCheck(t)};
+  spRec.onend=function(){spList=false};
+  spRec.onerror=function(){spList=false};
+  spRec.start();spList=true;var r=$('#spres');if(r)r.textContent='🔴 Слушаю… скажи фразу!'}
+ catch(e){spList=false}}
+function spStop(){if(spRec&&spList){try{spRec.stop()}catch(e){}}}
+function spCheck(t){var r=$('#spres');if(!r)return;
+ var norm=function(s){return s.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean)};
+ var a=norm(SPH[spi][0]),b=norm(t),hit=0;
+ a.forEach(function(w){if(b.indexOf(w)>-1)hit++});
+ var sc=a.length?hit/a.length:0;
+ if(sc>=0.6){r.textContent='✅ Отлично! Услышано: «'+t+'»';once('sp'+spi,5)}
+ else{r.textContent='❌ Услышано: «'+t+'». Послушай ещё раз и попробуй снова.';react(false)}}
+V.speak=function(){
+ var p=SPH[spi],mic='';
+ if(SR)mic='<button class="btn p" id="spmic" style="width:100%;margin-top:10px">🎤 Проверить микрофоном</button><p class="m" id="spres" style="margin-top:8px;min-height:1.4em"></p>';
+ else mic='<p class="m" style="margin-top:10px">Микрофон не поддерживается этим браузером — просто повтори фразу вслух.</p>';
+ $('#view').innerHTML='<h2>Произношение</h2><p class="m" style="margin-bottom:10px">Послушай фразу, повтори вслух и проверь себя микрофоном.</p><div class="card" style="text-align:center"><p class="m">Фраза '+(spi+1)+' из '+SPH.length+'</p><p style="font-size:1.5rem;font-weight:700;margin:10px 0">'+p[0]+'</p><p class="m">'+p[1]+'</p><div class="sub" style="justify-content:center;margin-top:12px"><button class="btn p" data-a="sp2" data-v="1">🔊 Слушать</button><button class="btn" data-a="sp2" data-v="0.7">🐢 Медленно</button></div>'+mic+'<button class="btn" data-a="spok" style="width:100%;margin-top:8px">✓ Повторил</button></div><div class="sub" style="justify-content:center"><button class="btn" data-a="spm" data-v="-1">←</button><button class="btn" data-a="spm" data-v="1">→</button></div>';
+ if(SR){var mb=$('#spmic');
+  mb.addEventListener('pointerdown',function(e){e.preventDefault();spStart()});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){mb.addEventListener(ev,spStop)});
+  mb.addEventListener('contextmenu',function(e){e.preventDefault()})}};
+ACT.sp2=function(v){say(SPH[spi][0],+v)};
+ACT.spm=function(v){spi=(spi+ +v+SPH.length)%SPH.length;V.speak()};
+ACT.spok=function(){once('sp'+spi,5)};
+
+V.listen=function(i){i=i||0;var q=LI[i];
+ $('#view').innerHTML='<h2>Аудирование</h2><div class="card"><p class="m">Задание '+(i+1)+' из '+LI.length+'</p><div class="sub" style="margin-top:10px"><button class="btn p" data-a="lp" data-v="1">▶ Слушать</button><button class="btn" data-a="lp" data-v="0.7">🐢 Медленно</button></div><p style="margin:10px 0">'+q[1]+'</p>'+q[2].map(function(o,oi){return '<button class="opt" data-a="la" data-v="'+i+'.'+oi+'">'+o+'</button>'}).join('')+'<div id="ln"></div></div>';window._li=i};
+ACT.lp=function(v){say(LI[window._li][0],+v)};
+ACT.la=function(v,el){var p=v.split('.').map(Number),q=LI[p[0]],box=el.parentNode;if(box.dataset.d)return;box.dataset.d=1;
+ [].forEach.call(box.querySelectorAll('.opt'),function(b,i){if(i===q[3])b.classList.add('ok')});
+ var ok=p[1]===q[3];react(ok);
+ if(ok)once('l'+p[0],5);else el.classList.add('bad');
+ $('#ln').innerHTML='<p class="m" style="margin:8px 0">Текст: '+q[0]+'</p>'+(p[0]<LI.length-1?'<button class="btn p" data-a="ln" data-v="'+(p[0]+1)+'">Дальше</button>':'<p>Все задания пройдены.</p>')};
+ACT.ln=function(v){V.listen(+v)};
+
+var TR=null;
+V.tests=function(){TR={i:0,s:0};tq()};
+function tq(){var q=TS[TR.i];
+ $('#view').innerHTML='<h2>Тест уровня</h2><div class="card"><p class="m">Вопрос '+(TR.i+1)+' из '+TS.length+'</p><p style="margin:10px 0">'+q[0]+'</p>'+q[1].map(function(o,oi){return '<button class="opt" data-a="ta" data-v="'+oi+'">'+o+'</button>'}).join('')+'</div>'}
+ACT.ta=function(v){var q=TS[TR.i],ok=+v===q[2];react(ok);if(ok)TR.s++;TR.i++;
+ if(TR.i<TS.length)return tq();
+ var lv=TR.s<3?'A1':TR.s<5?'A2':TR.s<7?'B1':TR.s<9?'B2':TR.s<10?'C1':'C2';once('test',20);
+ $('#view').innerHTML='<h2>Результат</h2><div class="card"><div class="m">Верно: '+TR.s+' из '+TS.length+'</div><div class="big">'+lv+'</div><p class="m" style="margin:10px 0">Примерная оценка. Для точного уровня нужен полный тест.</p><button class="btn p" data-a="go" data-v="tests">Пройти заново</button></div>'};
+
+var IT='speak';
+V.ielts=function(){
+ $('#view').innerHTML='<h2>Подготовка к IELTS</h2><div class="sub">'+[['speak','Speaking'],['write','Writing'],['band','Калькулятор']].map(function(x){return '<button class="chip" data-a="it" data-v="'+x[0]+'" aria-selected="'+(IT===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div id="iv"></div>';IV[IT]()};
+ACT.it=function(v){IT=v;V.ielts()};
+var IV={},tm=null;
+IV.speak=function(){var c=CUE[Math.floor(Math.random()*CUE.length)];
+ $('#iv').innerHTML='<div class="card"><b>Part 2</b><p style="margin:8px 0">'+c[0]+'</p><p class="m">You should say: '+c[1]+'.</p><div class="timer" id="tm">01:00</div><p class="m">Минута на подготовку, затем говори 1–2 минуты.</p><div class="sub" style="margin-top:10px"><button class="btn p" id="ts">Старт</button><button class="btn" data-a="it" data-v="speak">Другая тема</button></div></div>';
+ clearInterval(tm);$('#ts').onclick=function(){var s=60;clearInterval(tm);tm=setInterval(function(){s--;$('#tm').textContent='0'+Math.floor(s/60)+':'+('0'+s%60).slice(-2);if(s<=0){clearInterval(tm);toast('Время! Говори','bad');once('is'+Date.now(),5)}},1000)}};
+IV.write=function(){var p=WP[Math.floor(Math.random()*WP.length)];
+ $('#iv').innerHTML='<div class="card"><b>Task 2</b><p style="margin:8px 0">'+p+'</p></div><textarea id="wt" placeholder="Напиши эссе (минимум 250 слов)"></textarea><p class="m" id="wc">0 слов</p><button class="btn p" id="wcheck" style="margin-top:8px">Оценить с ИИ</button><div class="card" id="wr" style="display:none;margin-top:12px;white-space:pre-wrap"></div>';
+ $('#wt').oninput=function(){var n=($('#wt').value.trim().match(/\S+/g)||[]).length;$('#wc').textContent=n+' слов'+(n<250?' (нужно 250)':'')};
+ $('#wcheck').onclick=function(){toast('ИИ-проверка скоро появится. Пока попробуй «Голос с Лино»!')}};
+IV.band=function(){
+ $('#iv').innerHTML='<div class="card"><p class="m" style="margin-bottom:10px">Academic. Баллы Listening и Reading — число верных ответов из 40. Результат приблизительный.</p><input class="in" id="bl" type="number" min="0" max="40" placeholder="Listening (0–40)"><input class="in" id="br" type="number" min="0" max="40" placeholder="Reading (0–40)"><input class="in" id="bw" type="number" min="1" max="9" step="0.5" placeholder="Writing (band)"><input class="in" id="bs" type="number" min="1" max="9" step="0.5" placeholder="Speaking (band)"><button class="btn p" id="bc">Посчитать</button><p id="bo" style="margin-top:12px;font-size:1.1rem"></p></div>';
+ $('#bc').onclick=function(){var L=tb(+$('#bl').value,[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4]]),R=tb(+$('#br').value,[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4]]),W=+$('#bw').value,Sp=+$('#bs').value;
+  if(!W||!Sp||$('#bl').value===''||$('#br').value===''){$('#bo').textContent='Заполни все четыре поля.';return}
+  var a=(L+R+W+Sp)/4,o=Math.floor(a*2)/2;if(a-o>=.25)o+=.5;if(a-o>=.5)o+=.5;
+  $('#bo').innerHTML='Listening '+L+' · Reading '+R+'<br><b>Overall: '+o.toFixed(1)+'</b>'}};
+function tb(n,t){for(var i=0;i<t.length;i++)if(n>=t[i][0])return t[i][1];return 3.5}
+
+var ai=0;
+V.anime=function(){var a=AN[ai];
+ $('#view').innerHTML='<h2>Аниме-режим</h2><div class="card"><p class="m">Сцена '+(ai+1)+' из '+AN.length+': '+a[0]+'</p><p style="font-size:1.4rem;font-weight:600;margin:10px 0">'+a[1]+'</p><p id="at" class="m">Нажми «Перевод», чтобы увидеть.</p><p style="margin-top:6px">Ключевое слово: <b>'+a[3]+'</b></p><div class="sub" style="margin-top:12px"><button class="btn" data-a="as">🔊 Слушать</button><button class="btn" data-a="ash">Перевод</button><button class="btn p" data-a="ak">Запомнил</button></div><div class="sub"><button class="btn" data-a="am" data-v="-1">←</button><button class="btn" data-a="am" data-v="1">→</button></div></div>'};
+ACT.as=function(){say(AN[ai][1],.9)};ACT.ash=function(){$('#at').textContent=AN[ai][2]};ACT.ak=function(){once('an'+ai,3)};
+ACT.am=function(v){ai=(ai+ +v+AN.length)%AN.length;V.anime()};
+
+function showAuth(){var al=$('#alist'),h='';
+ Object.keys(A0.users).forEach(function(id){var u=A0.users[id];
+  u.data=fixData(u.data);
+  h+='<button class="arow" data-id="'+id+'"><span class="av">'+(u.av||'🙂')+'</span><span style="flex:1"><b>'+esc(u.name||'Без имени')+'</b><small class="m" style="display:block">'+(u.data.xp||0)+' XP</small></span><span class="m">'+(u.pin?'🔒':'')+'</span></button>';
+  if(u.pin)h+='<div class="apin" data-pin="'+id+'"><input type="password" placeholder="PIN" maxlength="8"><button class="btn p" data-pinid="'+id+'">Войти</button></div>'});
+ al.innerHTML=h||'<p class="m" style="margin-bottom:8px">Пока нет аккаунтов — создай первый!</p>';
+ $('#auth').classList.add('open')}
+function hideAuth(){$('#auth').classList.remove('open')}
+function login(id){A0.cur=id;accSave();AU=A0.users[id];S=fixData(AU.data);AU.data=S;accSave();hideAuth();hdr();go('home');toast('С возвращением, '+AU.name+'!','ok')}
+$('#alist').addEventListener('click',function(e){
+ var pb=e.target.closest('[data-pinid]');
+ if(pb){var id=pb.dataset.pinid,inp=root.querySelector('.apin[data-pin="'+id+'"] input');
+  if(inp.value===A0.users[id].pin)login(id);else toast('Неверный PIN','bad');return}
+ var r=e.target.closest('.arow');if(!r)return;
+ var u=A0.users[r.dataset.id];
+ if(u.pin){var p=root.querySelector('.apin[data-pin="'+r.dataset.id+'"]');var was=p.classList.contains('open');
+  root.querySelectorAll('.apin').forEach(function(x){x.classList.remove('open')});
+  if(!was)p.classList.add('open')}
+ else login(r.dataset.id)});
+$('#ango').onclick=function(){var n=$('#anname').value.trim();if(!n){toast('Введи имя','bad');return}
+ var id='u'+Date.now();
+ A0.users[id]={name:n,pin:$('#anpin').value.trim(),av:AVR[Math.floor(Math.random()*AVR.length)],data:newData()};
+ login(id)};
+$('#out').onclick=function(){flush();A0.cur=null;accSave();showAuth()};
+
+window.LCApp={open:function(id){if(!AU){showAuth();return}go(id||'home')},
+ showReg:function(){showAuth()},
+ back:function(){go('home')}};
+if(A0.cur&&A0.users[A0.cur]){try{AU=A0.users[A0.cur];S=fixData(AU.data);AU.data=S;accSave();hdr();go('home')}catch(e){showAuth()}}
+else showAuth();
+
+}
+</script>
+<script>
+/* ===== Загрузчик приложения ===== */
+(function(){
+var LV=[['A1',0],['A2',100],['B1',250],['B2',500],['C1',900],['C2',1400]];
+var booted=false,ov=document.getElementById('appov');
+function curData(){var a;try{a=JSON.parse(localStorage.getItem('lc_acc'))}catch(e){}
+ if(a&&a.cur&&a.users&&a.users[a.cur])return a.users[a.cur].data;return null}
+function lvUpdate(){var d=curData(),xp=(d&&typeof d.xp==='number')?d.xp:0;
+ var i=0;LV.forEach(function(l,j){if(xp>=l[1])i=j});var n=LV[i+1];
+ document.getElementById('lvname').textContent=LV[i][0];
+ document.getElementById('lvnext').textContent=n?('До уровня '+n[0]+': '+(n[1]-xp)+' XP'):'Максимальный уровень'}
+function showErr(msg){var e=document.getElementById('apperr');
+ if(e){e.style.display='block';e.textContent='⚠️ Ошибка приложения: '+msg+' — но кнопки работают. Напиши мне этот текст, и я исправлю.'}}
+function boot(){
+ if(booted)return;
+ var host=document.getElementById('apphost');
+ if(host.shadowRoot){booted=true;return}
+ booted=true;
+ var root=host.attachShadow({mode:'open'});
+ root.appendChild(document.getElementById('apptpl').content.cloneNode(true));
+ try{appInit(root)}
+ catch(e){
+  console.error('LingoCity app error:',e);
+  showErr(e.message);
+  try{root.querySelector('#auth').classList.add('open')}catch(_){}
+ }
+}
+function closeApp(){ov.classList.remove('open');document.body.style.overflow='';lvUpdate()}
+function safeOpen(sec){boot();
+ if(window.LCApp&&window.LCApp.open){try{window.LCApp.open(sec)}catch(e){console.error(e);showErr(e.message)}}
+ else showErr('приложение не загрузилось');
+ ov.classList.add('open');document.body.style.overflow='hidden';ov.scrollTop=0}
+window.LCOpen=safeOpen;
+window.LCReg=function(){boot();
+ if(window.LCApp&&window.LCApp.showReg){try{window.LCApp.showReg()}catch(e){console.error(e);showErr(e.message)}}
+ ov.classList.add('open');document.body.style.overflow='hidden'};
+window.LCBack=function(){if(window.LCApp&&window.LCApp.back){try{window.LCApp.back()}catch(e){console.error(e)}}};
+document.getElementById('appclose').onclick=closeApp;
+document.getElementById('appback').onclick=function(){
+ var host=document.getElementById('apphost');
+ var tabsEl=host.shadowRoot&&host.shadowRoot.querySelector('#tabs');
+ var onHome=tabsEl&&tabsEl.querySelector('.tab[aria-selected="true"]');
+ if(!onHome||onHome.dataset.id==='home')closeApp();
+ else window.LCBack();
+};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))closeApp()});
+document.getElementById('atiles').addEventListener('click',function(e){var b=e.target.closest('.atile');if(!b)return;
+ [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)});
+ safeOpen(b.dataset.sec)});
+var bmenu=document.getElementById('botmenu');
+function openBotMenu(){bmenu.classList.add('open');
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('Привет! Выбери, чем займёмся. Могу дать урок на пятнадцать минут или просто поговорить.');u.lang='ru-RU';speechSynthesis.speak(u)}catch(e){}}
+function closeBotMenu(){bmenu.classList.remove('open');try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById('bmclose').onclick=closeBotMenu;
+bmenu.addEventListener('click',function(e){if(e.target===bmenu)closeBotMenu()});
+[].forEach.call(bmenu.querySelectorAll('.bmb'),function(b){
+ b.addEventListener('click',function(){closeBotMenu();safeOpen(b.dataset.sec)})});
+var bw=document.getElementById('botw');
+if(bw)bw.addEventListener('click',openBotMenu);
+lvUpdate();
+})();
+</script>
+<script>
+/* ===== Кнопки шапки и лендинга ===== */
+(function () {
+  function bind(id, fn) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', function (e) { e.preventDefault(); if (window[fn]) window[fn](); });
+  }
+  bind('loginTop', 'LCOpen');
+  bind('regTop', 'LCReg');
+  bind('startTop', 'LCOpen');
+  bind('ctaStart', 'LCOpen');
+  bind('ctaFree', 'LCOpen');
+  bind('flogin', 'LCOpen');
+  [].forEach.call(document.querySelectorAll('.fopen'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); if (window.LCOpen) window.LCOpen('home'); });
+  });
+})();
+</script>
+</body>
+</html>
